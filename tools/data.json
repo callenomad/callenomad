@@ -242,8 +242,8 @@
                 "english": "Hello, [nombre]. Since my lease for flat [apartamento] ends on [fecha], I would like to ask whether renewal for [duracion] is possible and under what terms. Looking forward to your thoughts."
               },
               "firm": {
-                "spanish": "Don [nombre], mi contrato finaliza el [fecha]. Necesito confirmar formalmente antes de [fecha] si renovaremos por [duracion] manteniendo el canon actual, para poder planificar mi estadía. Agradezco su confirmación por escrito.",
-                "english": "[nombre], my contract ends on [fecha]. I need formal confirmation before [fecha] whether we will renew for [duracion] at the current rate, so that I can plan my arrangements. I would appreciate confirmation in writing."
+                "spanish": "Don [nombre], mi contrato finaliza el [fecha]. Necesito confirmar formalmente antes del [fecha_limite] si renovaremos por [duracion] manteniendo el canon actual, para poder planificar mi estadía. Agradezco su confirmación por escrito.",
+                "english": "[nombre], my contract ends on [fecha]. I need formal confirmation before [fecha_limite] whether we will renew for [duracion] at the current rate, so that I can plan my arrangements. I would appreciate confirmation in writing."
               }
             }
           },

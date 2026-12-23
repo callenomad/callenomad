@@ -174,7 +174,7 @@ a {
 @media (max-width: 639px) {
   .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
   .header-nav-links a { white-space: nowrap; }
-  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/#vault"],
   .header-nav-links .header-cta-btn { display: none; }
 }
 
@@ -344,6 +344,24 @@ a {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+/* Phones: one card per situation, so the notes are not hidden off the right edge */
+@media (max-width: 639px) {
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+  .comparison-table tbody tr:last-child { border-bottom: none; }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 0; border: none; }
+  .comparison-table tbody td { margin-top: 0.6rem; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 /* Audio Section */
@@ -865,7 +883,7 @@ a {
       </a>
       <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
-        <a href="/#phrasebook">Audio Vault ($19)</a>
+        <a href="/#vault">Audio Vault ($19)</a>
         <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
@@ -891,39 +909,39 @@ a {
       <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
       <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
       <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
-  <table class="comparison-table">
-    <thead>
-      <tr>
-        <th scope="col" style="width: 25%;">Situation / Intent</th>
-        <th scope="col" style="width: 25%;">Textbook Spanish</th>
-        <th scope="col" style="width: 25%;">Calle Spanish</th>
-        <th scope="col" style="width: 25%;">Cultural Nuance</th>
+  <table class="comparison-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Ordering a black street drip coffee</th>
-        <td class="table-textbook" lang="es">Un café negro, por favor.</td>
-        <td class="table-calle" lang="es">Me regala un tintico campesino, porfa.</td>
-        <td class="table-nuance">&quot;Regalar&quot; (literally to gift) is Colombia&#x27;s most beloved polite request formula. A &quot;tintico campesino&quot; is sweetened with panela (cane sugar).</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Ordering a black street drip coffee</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Un café negro, por favor.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Me regala un tintico campesino, porfa.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Regalar&quot; (literally to gift) is Colombia&#x27;s most beloved polite request formula. A &quot;tintico campesino&quot; is sweetened with panela (cane sugar).</td>
       </tr>
-      <tr>
-        <th scope="row">Ordering coffee with milk</th>
-        <td class="table-textbook" lang="es">Un café con leche.</td>
-        <td class="table-calle" lang="es">Un perico (en Bogotá) o un pintado (en Medellín).</td>
-        <td class="table-nuance">Regional terminology: Bogotá uses &quot;perico&quot; for small milk coffee (watch out: elsewhere perico means scrambled eggs or slang for cocaine!), while Medellín says &quot;pintado&quot;.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Ordering coffee with milk</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Un café con leche.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Un perico (en Bogotá) o un pintado (en Medellín).</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Regional terminology: Bogotá uses &quot;perico&quot; for small milk coffee (watch out: elsewhere perico means scrambled eggs or slang for cocaine!), while Medellín says &quot;pintado&quot;.</td>
       </tr>
-      <tr>
-        <th scope="row">Asking for no sugar in your coffee</th>
-        <td class="table-textbook" lang="es">Sin azúcar, por favor.</td>
-        <td class="table-calle" lang="es">Sin dulce, amargo porfa.</td>
-        <td class="table-nuance">Street coffee is default-sweetened; specifying &quot;sin dulce&quot; ensures you get unsweetened black coffee.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Asking for no sugar in your coffee</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Sin azúcar, por favor.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Sin dulce, amargo porfa.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Street coffee is default-sweetened; specifying &quot;sin dulce&quot; ensures you get unsweetened black coffee.</td>
       </tr>
-      <tr>
-        <th scope="row">Agreeing enthusiastically to a coffee invite</th>
-        <td class="table-textbook" lang="es">Sí, me gustaría ir.</td>
-        <td class="table-calle" lang="es">¡De una! Vamos ya mismo.</td>
-        <td class="table-nuance">&quot;De una&quot; is the ultimate spontaneous affirmation in Colombian culture.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Agreeing enthusiastically to a coffee invite</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Sí, me gustaría ir.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">¡De una! Vamos ya mismo.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;De una&quot; is the ultimate spontaneous affirmation in Colombian culture.</td>
       </tr>
     </tbody>
   </table>

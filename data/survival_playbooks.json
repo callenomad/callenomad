@@ -231,7 +231,7 @@
           {
             "text": "Heavy traffic jam",
             "correct": true,
-            "feedback": "Exacto! \"Trancón\" is the universal Colombian word for gridlock traffic."
+            "feedback": "¡Exacto! \"Trancón\" is the universal Colombian word for gridlock traffic."
           },
           {
             "text": "Pothole in the road",
@@ -260,7 +260,7 @@
       },
       {
         "question": "What should I do if a driver claims to have no change?",
-        "answer": "Offer to stop at a local tienda or oxxo to break the bill, or use Daviplata/Nequi if you have access to local digital payment."
+        "answer": "Offer to stop at a local tienda or OXXO to break the bill, or use Daviplata/Nequi if you have access to local digital payment."
       }
     ]
   },
@@ -584,9 +584,9 @@
         "question": "If a friend tells you \"Esa camiseta cuesta 50 lucas\", how much is it?",
         "options": [
           {
-            "text": "50,000 Colombian Pesos (approx. $12-13 USD)",
+            "text": "50,000 Colombian Pesos (approx. $14 USD)",
             "correct": true,
-            "feedback": "Exacto! 1 luca = 1,000 pesos."
+            "feedback": "¡Exacto! 1 luca = 1,000 pesos."
           },
           {
             "text": "500,000 Colombian Pesos",

@@ -30,27 +30,27 @@ def escape_js_string(s: str) -> str:
 def build_comparison_table(rows):
     lines = [
         '<div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">',
-        '  <table class="comparison-table">',
-        '    <thead>',
-        '      <tr>',
-        '        <th scope="col" style="width: 25%;">Situation / Intent</th>',
-        '        <th scope="col" style="width: 25%;">Textbook Spanish</th>',
-        '        <th scope="col" style="width: 25%;">Calle Spanish</th>',
-        '        <th scope="col" style="width: 25%;">Cultural Nuance</th>',
+        '  <table class="comparison-table" role="table">',
+        '    <thead role="rowgroup">',
+        '      <tr role="row">',
+        '        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>',
+        '        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>',
+        '        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>',
+        '        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>',
         '      </tr>',
         '    </thead>',
-        '    <tbody>',
+        '    <tbody role="rowgroup">',
     ]
     for r in rows:
         intent = html.escape(r["intent"])
         textbook = html.escape(r["textbook"])
         calle = html.escape(r["calle"])
         nuance = html.escape(r["nuance"])
-        lines.append('      <tr>')
-        lines.append(f'        <th scope="row">{intent}</th>')
-        lines.append(f'        <td class="table-textbook" lang="es">{textbook}</td>')
-        lines.append(f'        <td class="table-calle" lang="es">{calle}</td>')
-        lines.append(f'        <td class="table-nuance">{nuance}</td>')
+        lines.append('      <tr role="row">')
+        lines.append(f'        <th scope="row" role="rowheader">{intent}</th>')
+        lines.append(f'        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">{textbook}</td>')
+        lines.append(f'        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">{calle}</td>')
+        lines.append(f'        <td class="table-nuance" role="cell" data-label="Cultural Nuance">{nuance}</td>')
         lines.append('      </tr>')
     lines.append('    </tbody>')
     lines.append('  </table>')

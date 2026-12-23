@@ -174,7 +174,7 @@ a {
 @media (max-width: 639px) {
   .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
   .header-nav-links a { white-space: nowrap; }
-  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/#vault"],
   .header-nav-links .header-cta-btn { display: none; }
 }
 
@@ -344,6 +344,24 @@ a {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+/* Phones: one card per situation, so the notes are not hidden off the right edge */
+@media (max-width: 639px) {
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+  .comparison-table tbody tr:last-child { border-bottom: none; }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 0; border: none; }
+  .comparison-table tbody td { margin-top: 0.6rem; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 /* Audio Section */
@@ -865,7 +883,7 @@ a {
       </a>
       <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
-        <a href="/#phrasebook">Audio Vault ($19)</a>
+        <a href="/#vault">Audio Vault ($19)</a>
         <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
@@ -891,39 +909,39 @@ a {
       <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
       <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
       <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
-  <table class="comparison-table">
-    <thead>
-      <tr>
-        <th scope="col" style="width: 25%;">Situation / Intent</th>
-        <th scope="col" style="width: 25%;">Textbook Spanish</th>
-        <th scope="col" style="width: 25%;">Calle Spanish</th>
-        <th scope="col" style="width: 25%;">Cultural Nuance</th>
+  <table class="comparison-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Asking for the best price / discount</th>
-        <td class="table-textbook" lang="es">¿Tiene algún descuento?</td>
-        <td class="table-calle" lang="es">¿Cuánto es lo menos por el mes?</td>
-        <td class="table-nuance">Direct yet culturally expected in Colombian market negotiation. Textbook Spanish sounds rigid and timid; Paisas respect a direct, polite counter.</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Asking for the best price / discount</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">¿Tiene algún descuento?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">¿Cuánto es lo menos por el mes?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Direct yet culturally expected in Colombian market negotiation. Textbook Spanish sounds rigid and timid; Paisas respect a direct, polite counter.</td>
       </tr>
-      <tr>
-        <th scope="row">Confirming an agreed price or deal</th>
-        <td class="table-textbook" lang="es">Estoy de acuerdo con el precio.</td>
-        <td class="table-calle" lang="es">Listo parcero, me sirve. Cerremos de una.</td>
-        <td class="table-nuance">Demonstrates decisive Colombian casual confidence. Landlords prefer hassle-free tenants who confirm quickly.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Confirming an agreed price or deal</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Estoy de acuerdo con el precio.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Listo parcero, me sirve. Cerremos de una.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Demonstrates decisive Colombian casual confidence. Landlords prefer hassle-free tenants who confirm quickly.</td>
       </tr>
-      <tr>
-        <th scope="row">Asking if utilities (services) are included</th>
-        <td class="table-textbook" lang="es">¿Los servicios públicos están incluidos?</td>
-        <td class="table-calle" lang="es">¿Eso viene con servicios full o toca pagar aparte?</td>
-        <td class="table-nuance">Natural street phrasing distinguishing all-inclusive rent from variable monthly bills (EPM).</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Asking if utilities (services) are included</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">¿Los servicios públicos están incluidos?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">¿Eso viene con servicios full o toca pagar aparte?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Natural street phrasing distinguishing all-inclusive rent from variable monthly bills (EPM).</td>
       </tr>
-      <tr>
-        <th scope="row">Inquiring about lease duration flexibility</th>
-        <td class="table-textbook" lang="es">¿Puedo alquilar por tres meses?</td>
-        <td class="table-calle" lang="es">La idea es quedarme tres meses firmes. ¿Cómo me lo deja por ese tiempo?</td>
-        <td class="table-nuance">Frames length of stay as negotiation leverage rather than asking for permission.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Inquiring about lease duration flexibility</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">¿Puedo alquilar por tres meses?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">La idea es quedarme tres meses firmes. ¿Cómo me lo deja por ese tiempo?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Frames length of stay as negotiation leverage rather than asking for permission.</td>
       </tr>
     </tbody>
   </table>

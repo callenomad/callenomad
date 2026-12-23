@@ -288,6 +288,12 @@ label {
   border: 1px solid transparent;
 }
 
+.range-line {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
 .verdict-within {
   background-color: var(--verdict-green-bg);
   color: var(--verdict-green);

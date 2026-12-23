@@ -174,7 +174,7 @@ a {
 @media (max-width: 639px) {
   .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
   .header-nav-links a { white-space: nowrap; }
-  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/#vault"],
   .header-nav-links .header-cta-btn { display: none; }
 }
 
@@ -344,6 +344,24 @@ a {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+/* Phones: one card per situation, so the notes are not hidden off the right edge */
+@media (max-width: 639px) {
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+  .comparison-table tbody tr:last-child { border-bottom: none; }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 0; border: none; }
+  .comparison-table tbody td { margin-top: 0.6rem; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 /* Audio Section */
@@ -865,7 +883,7 @@ a {
       </a>
       <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
-        <a href="/#phrasebook">Audio Vault ($19)</a>
+        <a href="/#vault">Audio Vault ($19)</a>
         <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
@@ -891,39 +909,39 @@ a {
       <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
       <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
       <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
-  <table class="comparison-table">
-    <thead>
-      <tr>
-        <th scope="col" style="width: 25%;">Situation / Intent</th>
-        <th scope="col" style="width: 25%;">Textbook Spanish</th>
-        <th scope="col" style="width: 25%;">Calle Spanish</th>
-        <th scope="col" style="width: 25%;">Cultural Nuance</th>
+  <table class="comparison-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Referring to money / cash</th>
-        <td class="table-textbook" lang="es">Dinero / Efectivo</td>
-        <td class="table-calle" lang="es">Plata / Lucas</td>
-        <td class="table-nuance">Nobody says &quot;dinero&quot; on the street. &quot;Plata&quot; is money in general; &quot;lucas&quot; means thousands of pesos (e.g., 20 lucas = 20,000 COP).</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Referring to money / cash</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Dinero / Efectivo</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Plata / Lucas</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Nobody says &quot;dinero&quot; on the street. &quot;Plata&quot; is money in general; &quot;lucas&quot; means thousands of pesos (e.g., 20 lucas = 20,000 COP).</td>
       </tr>
-      <tr>
-        <th scope="row">Safety advice: do not make yourself an easy target</th>
-        <td class="table-textbook" lang="es">Sea prudente y no muestre objetos de valor.</td>
-        <td class="table-calle" lang="es">No dé papaya, guarde el celular.</td>
-        <td class="table-nuance">&quot;Dar papaya&quot; means creating an unnecessary vulnerability that invites trouble or theft.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Safety advice: do not make yourself an easy target</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Sea prudente y no muestre objetos de valor.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">No dé papaya, guarde el celular.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Dar papaya&quot; means creating an unnecessary vulnerability that invites trouble or theft.</td>
       </tr>
-      <tr>
-        <th scope="row">Saying something is very cheap or expensive</th>
-        <td class="table-textbook" lang="es">Esto es muy económico / costoso.</td>
-        <td class="table-calle" lang="es">Está regalado / Está carísimo.</td>
-        <td class="table-nuance">&quot;Regalado&quot; implies it costs practically nothing; &quot;un ojo de la cara&quot; means an arm and a leg.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Saying something is very cheap or expensive</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Esto es muy económico / costoso.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Está regalado / Está carísimo.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Regalado&quot; implies it costs practically nothing; &quot;un ojo de la cara&quot; means an arm and a leg.</td>
       </tr>
-      <tr>
-        <th scope="row">Calling someone a friend or buddy</th>
-        <td class="table-textbook" lang="es">Amigo / Compañero</td>
-        <td class="table-calle" lang="es">Parce / Parcero</td>
-        <td class="table-nuance">The defining Paisa term of endearment, now used across Colombia by all age groups.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Calling someone a friend or buddy</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Amigo / Compañero</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Parce / Parcero</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">The defining Paisa term of endearment, now used across Colombia by all age groups.</td>
       </tr>
     </tbody>
   </table>
@@ -988,7 +1006,7 @@ a {
   <div class="quiz-question-block" data-qindex="0">
     <div class="quiz-question-title"><strong>Question 1:</strong> If a friend tells you &quot;Esa camiseta cuesta 50 lucas&quot;, how much is it?</div>
     <div class="quiz-options" role="group" aria-label="Answers to question 1">
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 'Exacto! 1 luca = 1,000 pesos.')">50,000 Colombian Pesos (approx. $12-13 USD)</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, '¡Exacto! 1 luca = 1,000 pesos.')">50,000 Colombian Pesos (approx. $14 USD)</button>
       <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'That would be 500 lucas!')">500,000 Colombian Pesos</button>
       <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Lucas refers strictly to Colombian Pesos.')">50 US Dollars</button>
     </div>

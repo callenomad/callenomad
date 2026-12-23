@@ -67,7 +67,7 @@
       "name": "What should I do if a driver claims to have no change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Offer to stop at a local tienda or oxxo to break the bill, or use Daviplata/Nequi if you have access to local digital payment."
+        "text": "Offer to stop at a local tienda or OXXO to break the bill, or use Daviplata/Nequi if you have access to local digital payment."
       }
     }
   ]
@@ -174,7 +174,7 @@ a {
 @media (max-width: 639px) {
   .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
   .header-nav-links a { white-space: nowrap; }
-  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/#vault"],
   .header-nav-links .header-cta-btn { display: none; }
 }
 
@@ -344,6 +344,24 @@ a {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+/* Phones: one card per situation, so the notes are not hidden off the right edge */
+@media (max-width: 639px) {
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+  .comparison-table tbody tr:last-child { border-bottom: none; }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 0; border: none; }
+  .comparison-table tbody td { margin-top: 0.6rem; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 /* Audio Section */
@@ -865,7 +883,7 @@ a {
       </a>
       <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
-        <a href="/#phrasebook">Audio Vault ($19)</a>
+        <a href="/#vault">Audio Vault ($19)</a>
         <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
@@ -891,39 +909,39 @@ a {
       <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
       <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
       <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
-  <table class="comparison-table">
-    <thead>
-      <tr>
-        <th scope="col" style="width: 25%;">Situation / Intent</th>
-        <th scope="col" style="width: 25%;">Textbook Spanish</th>
-        <th scope="col" style="width: 25%;">Calle Spanish</th>
-        <th scope="col" style="width: 25%;">Cultural Nuance</th>
+  <table class="comparison-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Asking if the driver has change for a 50k bill</th>
-        <td class="table-textbook" lang="es">¿Tiene cambio para cincuenta mil pesos?</td>
-        <td class="table-calle" lang="es">¿Tiene cambio o vuelto de cincuenta?</td>
-        <td class="table-nuance">In Colombia, &quot;vuelto&quot; is used universally alongside &quot;cambio&quot;. Always confirm before boarding a street cab.</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Asking if the driver has change for a 50k bill</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">¿Tiene cambio para cincuenta mil pesos?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">¿Tiene cambio o vuelto de cincuenta?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">In Colombia, &quot;vuelto&quot; is used universally alongside &quot;cambio&quot;. Always confirm before boarding a street cab.</td>
       </tr>
-      <tr>
-        <th scope="row">Telling the driver to turn right at the corner</th>
-        <td class="table-textbook" lang="es">Por favor gire a la derecha en la esquina.</td>
-        <td class="table-calle" lang="es">Porfa coja la derecha en la esquina.</td>
-        <td class="table-nuance">&quot;Coger&quot; in Colombia is harmless everyday Spanish for &quot;to take (a route/turn)&quot;, whereas in Argentina or Mexico it has vulgar connotations.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Telling the driver to turn right at the corner</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Por favor gire a la derecha en la esquina.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Porfa coja la derecha en la esquina.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Coger&quot; in Colombia is harmless everyday Spanish for &quot;to take (a route/turn)&quot;, whereas in Argentina or Mexico it has vulgar connotations.</td>
       </tr>
-      <tr>
-        <th scope="row">Asking the driver to drop you off right here</th>
-        <td class="table-textbook" lang="es">Deténgase aquí, por favor.</td>
-        <td class="table-calle" lang="es">Me sirve por acá, muchas gracias.</td>
-        <td class="table-nuance">Very polite and natural Colombian phrasing that sounds warm rather than demanding.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Asking the driver to drop you off right here</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Deténgase aquí, por favor.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Me sirve por acá, muchas gracias.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Very polite and natural Colombian phrasing that sounds warm rather than demanding.</td>
       </tr>
-      <tr>
-        <th scope="row">Warning someone to stay alert / watch out</th>
-        <td class="table-textbook" lang="es">Tenga cuidado.</td>
-        <td class="table-calle" lang="es">Pilas pues, ojo con el trancón.</td>
-        <td class="table-nuance">&quot;Pilas&quot; is Colombia&#x27;s most common alert word for staying sharp and aware.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Warning someone to stay alert / watch out</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Tenga cuidado.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Pilas pues, ojo con el trancón.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Pilas&quot; is Colombia&#x27;s most common alert word for staying sharp and aware.</td>
       </tr>
     </tbody>
   </table>
@@ -1006,7 +1024,7 @@ a {
   <div class="quiz-question-block" data-qindex="2">
     <div class="quiz-question-title"><strong>Question 3:</strong> What does &quot;trancón&quot; mean in Colombian street Spanish?</div>
     <div class="quiz-options" role="group" aria-label="Answers to question 3">
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 'Exacto! &quot;Trancón&quot; is the universal Colombian word for gridlock traffic.')">Heavy traffic jam</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, '¡Exacto! &quot;Trancón&quot; is the universal Colombian word for gridlock traffic.')">Heavy traffic jam</button>
       <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'A pothole is a &quot;hueco&quot;.')">Pothole in the road</button>
       <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'A speed bump is a &quot;resalto&quot; or &quot;policía acostado&quot;.')">Speed bump</button>
     </div>
@@ -1047,7 +1065,7 @@ a {
   </div>
   <div class="faq-item">
     <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" onclick="toggleFaq(this)"><span>What should I do if a driver claims to have no change?</span><span class="faq-toggle-icon" aria-hidden="true">+</span></button>
-    <div class="faq-answer" id="faq-answer-2" hidden>Offer to stop at a local tienda or oxxo to break the bill, or use Daviplata/Nequi if you have access to local digital payment.</div>
+    <div class="faq-answer" id="faq-answer-2" hidden>Offer to stop at a local tienda or OXXO to break the bill, or use Daviplata/Nequi if you have access to local digital payment.</div>
   </div>
 </div>
     </section>

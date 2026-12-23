@@ -31,7 +31,8 @@ Contact: info@callenomad.com · Instagram @calle.nomad · WhatsApp +57 350 217 6
 | `friends/` | Private Friends & Family rate page |
 | `go/<channel>/` | Tracking redirects: event, linkedin, x, tandem, podcast, newsletter, workshop, instagram |
 | `privacy/`, `cookies/`, `terms/`, `refunds/` | Policy pages. Update the date at the top when you change one |
-| `assets/` | Shared styles, self-hosted fonts and the analytics loader |
+| `404.html` | Shown by GitHub Pages when an address doesn't exist |
+| `assets/` | Shared styles, self-hosted fonts, images and the analytics loader |
 | `marketing/` | Lead magnet, email sequences, one-pager, Make.com nurture setup |
 | `archive/` | Old homepage versions, logo exploration, unused legacy files (blocked in robots.txt) |
 

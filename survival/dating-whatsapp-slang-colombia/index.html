@@ -174,7 +174,7 @@ a {
 @media (max-width: 639px) {
   .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
   .header-nav-links a { white-space: nowrap; }
-  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/#vault"],
   .header-nav-links .header-cta-btn { display: none; }
 }
 
@@ -344,6 +344,24 @@ a {
   color: var(--text-secondary);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+/* Phones: one card per situation, so the notes are not hidden off the right edge */
+@media (max-width: 639px) {
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+  .comparison-table tbody tr:last-child { border-bottom: none; }
+  .comparison-table tbody th, .comparison-table tbody td { padding: 0; border: none; }
+  .comparison-table tbody td { margin-top: 0.6rem; }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+  }
 }
 
 /* Audio Section */
@@ -865,7 +883,7 @@ a {
       </a>
       <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
-        <a href="/#phrasebook">Audio Vault ($19)</a>
+        <a href="/#vault">Audio Vault ($19)</a>
         <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
@@ -891,39 +909,39 @@ a {
       <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
       <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
       <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
-  <table class="comparison-table">
-    <thead>
-      <tr>
-        <th scope="col" style="width: 25%;">Situation / Intent</th>
-        <th scope="col" style="width: 25%;">Textbook Spanish</th>
-        <th scope="col" style="width: 25%;">Calle Spanish</th>
-        <th scope="col" style="width: 25%;">Cultural Nuance</th>
+  <table class="comparison-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" role="columnheader" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Casual opening greeting on WhatsApp</th>
-        <td class="table-textbook" lang="es">Hola, ¿cómo estás hoy?</td>
-        <td class="table-calle" lang="es">¡Hola! ¿Qué más? ¿Qué cuenta?</td>
-        <td class="table-nuance">&quot;¿Qué más?&quot; is the warmest, most ubiquitous casual greeting in Colombian texting.</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader">Casual opening greeting on WhatsApp</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Hola, ¿cómo estás hoy?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">¡Hola! ¿Qué más? ¿Qué cuenta?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;¿Qué más?&quot; is the warmest, most ubiquitous casual greeting in Colombian texting.</td>
       </tr>
-      <tr>
-        <th scope="row">Inviting someone out for a drink or coffee</th>
-        <td class="table-textbook" lang="es">¿Le gustaría salir a tomar algo conmigo?</td>
-        <td class="table-calle" lang="es">Armemos plan para tomarnos algo esta semana, ¿qué dice?</td>
-        <td class="table-nuance">&quot;Armar plan&quot; makes the invitation low-pressure and socially dynamic.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Inviting someone out for a drink or coffee</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">¿Le gustaría salir a tomar algo conmigo?</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Armemos plan para tomarnos algo esta semana, ¿qué dice?</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Armar plan&quot; makes the invitation low-pressure and socially dynamic.</td>
       </tr>
-      <tr>
-        <th scope="row">Saying you had a great time after a date</th>
-        <td class="table-textbook" lang="es">Disfruté mucho nuestra cita esta noche.</td>
-        <td class="table-calle" lang="es">La pasé súper bien contigo, qué buen parche.</td>
-        <td class="table-nuance">&quot;Parche&quot; is the golden Colombian word for hangout, group, or fun vibe.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Saying you had a great time after a date</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Disfruté mucho nuestra cita esta noche.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">La pasé súper bien contigo, qué buen parche.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">&quot;Parche&quot; is the golden Colombian word for hangout, group, or fun vibe.</td>
       </tr>
-      <tr>
-        <th scope="row">Flirting or teasing playfully</th>
-        <td class="table-textbook" lang="es">Me pareces muy atractivo/a.</td>
-        <td class="table-calle" lang="es">Mucho estilo, me cayó súper bien tu energía.</td>
-        <td class="table-nuance">Complimenting energy and presence is much more charming than blunt physical compliments.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader">Flirting or teasing playfully</th>
+        <td class="table-textbook" role="cell" lang="es" data-label="Textbook Spanish">Me pareces muy atractivo/a.</td>
+        <td class="table-calle" role="cell" lang="es" data-label="Calle Spanish">Mucho estilo, me cayó súper bien tu energía.</td>
+        <td class="table-nuance" role="cell" data-label="Cultural Nuance">Complimenting energy and presence is much more charming than blunt physical compliments.</td>
       </tr>
     </tbody>
   </table>

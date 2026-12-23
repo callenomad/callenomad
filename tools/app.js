@@ -233,7 +233,10 @@
 
     if (range && typeof range.min === 'number' && typeof range.max === 'number' && range.status !== 'TO VERIFY') {
       hasValidRange = true;
-      if (price <= range.max) {
+      if (price < range.min) {
+        verdictText = 'Below the usual range. Check that you typed all the zeros.';
+        verdictClass = 'verdict-high';
+      } else if (price <= range.max) {
         verdictText = 'Within the usual range';
         verdictClass = 'verdict-within';
       } else if (price <= Math.round(range.max * 1.30)) {
@@ -248,10 +251,10 @@
       verdictClass = 'verdict-missing';
     }
 
-    renderToolAResult(category, verdictText, verdictClass, hasValidRange);
+    renderToolAResult(category, verdictText, verdictClass, hasValidRange ? range : null);
   }
 
-  function renderToolAResult(category, verdictText, verdictClass, hasValidRange) {
+  function renderToolAResult(category, verdictText, verdictClass, range) {
     containerResultA.innerHTML = '';
     containerResultA.style.display = 'block';
 
@@ -263,6 +266,15 @@
     verdict.className = 'verdict-banner ' + verdictClass;
     verdict.textContent = verdictText;
     box.appendChild(verdict);
+
+    // The range the verdict is based on
+    if (range) {
+      var rangeLine = document.createElement('p');
+      rangeLine.className = 'range-line';
+      rangeLine.textContent = 'Usual range: ' + range.min.toLocaleString('en-GB') + ' to ' + range.max.toLocaleString('en-GB') + ' COP' +
+        (range.status === 'ESTIMATE' ? ' (estimate)' : '');
+      box.appendChild(rangeLine);
+    }
 
     // Counter phrase section
     if (category.counter_phrase) {
@@ -436,6 +448,22 @@
     updateToolBPreview(toneData);
   }
 
+  // English names for the Spanish placeholders in data.json
+  var PLACEHOLDER_LABELS = {
+    nombre: "Landlord's name",
+    apartamento: "Flat number",
+    fecha: "Date",
+    fecha_limite: "Reply needed by (date)",
+    fecha_salida: "Move-out date",
+    duracion: "Length of stay (in Spanish, e.g. tres meses)",
+    mes: "Month (in Spanish, e.g. enero)",
+    meses: "Number of months",
+    monto: "Amount in pesos",
+    oferta: "Your offer in pesos",
+    problema: "What is broken (in Spanish, e.g. la nevera)",
+    servicio: "Which service (in Spanish, e.g. el internet)"
+  };
+
   function renderVariableInputs(placeholders) {
     containerVariables.innerHTML = '';
     if (placeholders.length === 0) {
@@ -451,7 +479,7 @@
 
       var label = document.createElement('label');
       label.setAttribute('for', 'var_' + ph);
-      label.textContent = ph.replace(/_/g, ' ');
+      label.textContent = PLACEHOLDER_LABELS[ph] || ph.replace(/_/g, ' ');
 
       var input = document.createElement('input');
       input.type = 'text';
