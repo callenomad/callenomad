@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professional English coaching | CalleNomad</title>
+  <meta name="description" content="Private 1-on-1 English coaching for job interviews, meetings and emails. For learners from any country. Start with a free 20-minute English check.">
+  <link rel="canonical" href="https://callenomad.com/english/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://callenomad.com/english/">
+  <meta property="og:title" content="Professional English coaching | CalleNomad">
+  <meta property="og:description" content="Private 1-on-1 English coaching for job interviews, meetings and emails. Start with a free 20-minute English check.">
+  <meta property="og:image" content="https://callenomad.com/english/og-english.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Practise the interview before the interview. CalleNomad Business English">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #FCFBFA; --sand: #F4F1EA; --line: #D9D2C5; --ink: #1E2229; --soft: #4A4F58;
+      --coral: #D94E36; --coral-text: #B83A24; --coral-dark: #9E2F1B; --blush: #FBE3DC; --green: #1E6F5C;
+      --head: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif;
+      --body: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-padding-top: 88px; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); overflow-x: clip; }
+    h1, h2, h3 { font-family: var(--head); line-height: 1.12; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+    h3 { font-size: 1.45rem; }
+    p { margin: 0; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .band { padding: clamp(56px, 8vw, 96px) 0; }
+    .lead { color: var(--soft); max-width: 62ch; margin-top: 14px; }
+    .textlink { color: var(--coral-text); font-weight: 600; text-underline-offset: 4px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 24px; border-radius: 6px; border: 1.5px solid var(--coral-text); background: var(--coral-text); color: #fff; font-weight: 600; text-decoration: none; text-align: center; transition: background-color .18s; }
+    .btn:hover { background: var(--coral-dark); border-color: var(--coral-dark); }
+    .btn.line { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn.line:hover { background: var(--ink); color: #fff; }
+
+    .top { position: sticky; top: 0; z-index: 20; background: var(--page); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.3rem/1.1 var(--head); text-decoration: none; }
+    .brand svg { width: 38px; height: 38px; flex: none; }
+    .brand small { display: block; font: 500 .82rem/1.3 var(--body); color: var(--soft); }
+    .links { display: flex; align-items: center; gap: 24px; font-size: .95rem; }
+    .links a:not(.btn) { text-decoration: none; padding: 10px 0; }
+    .links a:not(.btn):hover { color: var(--coral-text); text-decoration: underline; text-underline-offset: 4px; }
+    .links .btn { min-height: 44px; padding: 8px 18px; }
+    .menu { display: none; min-width: 44px; min-height: 44px; padding: 8px 14px; background: none; border: 1.5px solid var(--ink); border-radius: 6px; font-weight: 600; color: var(--ink); }
+
+    .hero { padding: clamp(44px, 6vw, 80px) 0 clamp(56px, 7vw, 88px); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero .lead { font-size: 1.15rem; margin-top: 20px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .spanish { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); }
+    .spanish b { color: var(--ink); }
+
+    .talk { background: var(--ink); color: #fff; border-radius: 16px; padding: clamp(20px, 3vw, 32px); }
+    .talk h2 { font-size: 1.3rem; letter-spacing: -.01em; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    .tabs button { min-height: 44px; padding: 8px 16px; border-radius: 99px; border: 1.5px solid #7B828D; background: transparent; color: #fff; font-size: .95rem; }
+    .tabs button:hover { border-color: #fff; }
+    .tabs button[aria-pressed=true] { background: #fff; color: var(--ink); border-color: #fff; font-weight: 600; }
+    .talk button:focus-visible { outline-color: #fff !important; box-shadow: 0 0 0 6px var(--coral-text) !important; }
+    .cue { color: #D3D6DB; margin-bottom: 18px; }
+    .cue strong { display: block; color: #fff; font: 600 1.25rem/1.35 var(--head); }
+    .say { border-radius: 14px; padding: 14px 18px; max-width: 92%; }
+    .say span { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 4px; }
+    .try { background: #343A44; border-bottom-left-radius: 3px; }
+    .try span { color: #D3D6DB; }
+    .better { background: var(--blush); color: var(--ink); margin: 12px 0 18px auto; border-bottom-right-radius: 3px; font-size: 1.1rem; }
+    .better span { color: var(--coral-dark); }
+    .why { min-height: 5em; }
+    .lang { margin-top: 10px; min-height: 44px; padding: 8px 0; background: none; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; font-size: .95rem; }
+
+    .goals { background: var(--blush); }
+    .goals .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); margin-top: 40px; }
+    .goals ul { list-style: none; margin: 20px 0 0; padding: 0; }
+    .goals li { padding: 14px 0; border-top: 1px solid #DDB3A7; }
+    .goals h3 + p { margin-top: 8px; }
+
+    .bar { display: grid; grid-template-columns: 10fr 20fr 15fr 7fr; gap: 6px; list-style: none; margin: 40px 0 0; padding: 0; }
+    .bar li > b { display: flex; align-items: flex-end; height: 104px; padding: 12px 16px; border-radius: 6px; font: 700 1.5rem/1.1 var(--head); background: var(--sand); }
+    .bar li:nth-child(2) > b { background: var(--coral-text); color: #fff; }
+    .bar li:nth-child(3) > b { background: var(--blush); }
+    .bar li:nth-child(4) > b { background: var(--ink); color: #fff; }
+    .bar h3 { font-size: 1.15rem; margin: 18px 0 6px; }
+    .bar p { color: var(--soft); font-size: 1rem; padding-right: 16px; }
+
+    .coach { background: var(--sand); }
+    .coach .wrap { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .coach img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 16px; }
+    .coach p { max-width: 60ch; margin-top: 16px; }
+
+    .offers { border-top: 2px solid var(--ink); margin-top: 40px; }
+    .offer { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr) minmax(150px, auto); gap: 12px 40px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .offer p { color: var(--soft); }
+    .offer h3 + p { margin-top: 6px; }
+    .cost { text-align: right; }
+    .cost b { font: 700 2.3rem/1 var(--head); }
+    .cost span { display: block; font-size: .92rem; color: var(--soft); margin-top: 6px; }
+    .terms { margin-top: 24px; max-width: 72ch; color: var(--soft); font-size: 1rem; }
+
+    .faq { border-top: 1px solid var(--line); }
+    .faq .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 6vw, 80px); }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font: 500 1.6rem/1 var(--head); color: var(--coral-text); }
+    details[open] summary::after { content: '\2212'; }
+    summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    details p { padding: 0 40px 20px 0; color: var(--soft); max-width: 66ch; }
+
+    .start { background: var(--coral-text); color: #fff; }
+    .start .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 80px); align-items: center; }
+    .start p { margin-top: 14px; max-width: 56ch; }
+    .start .btn { background: #fff; color: var(--ink); border-color: #fff; width: 100%; }
+    .start .btn + .btn { background: transparent; color: #fff; margin-top: 12px; }
+    .start .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    footer { background: var(--sand); padding: 40px 0 16px; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; }
+
+    @media (max-width: 960px) {
+      .hero .wrap, .start .wrap, .faq .wrap { grid-template-columns: minmax(0, 1fr); }
+      .menu { display: block; }
+      .links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: var(--page); border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+      .links.open { display: flex; }
+      .links .btn { margin-top: 10px; }
+    }
+    @media (max-width: 760px) {
+      .goals .cols, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
+      .coach img { max-width: 340px; }
+      .bar { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .bar li { display: grid; grid-template: auto 1fr / 92px minmax(0, 1fr); gap: 0 18px; }
+      .bar li > b { grid-row: 1 / 3; height: auto; align-items: flex-start; padding: 12px; font-size: 1.25rem; }
+      .bar li:nth-child(1) > b { min-height: 90px; } .bar li:nth-child(2) > b { min-height: 180px; }
+      .bar li:nth-child(3) > b { min-height: 135px; } .bar li:nth-child(4) > b { min-height: 60px; }
+      .bar h3 { margin-top: 4px; } .bar p { padding: 0; }
+      .offer { grid-template-columns: minmax(0, 1fr); }
+      .cost { text-align: left; }
+      .actions .btn { width: 100%; }
+      .say { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/english/" aria-label="CalleNomad Business English">
+        <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M69 33A29 29 0 1 0 69 71" stroke="#1E2229" stroke-width="4.5"/>
+          <path d="M30 70 43.5 56.5" stroke="#1E2229" stroke-width="3.5"/>
+          <circle cx="48" cy="52" r="5.5" stroke="#1E2229" stroke-width="2.5"/><circle cx="48" cy="52" r="2.2" fill="#D94E36"/>
+          <path d="M52.5 47.5 71 29" stroke="#D94E36" stroke-width="3.5"/><path d="M80 20 64 25.5 74.5 36Z" fill="#D94E36"/>
+        </svg>
+        <span>CalleNomad<small>Business English</small></span>
+      </a>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+      <nav class="links" id="links" aria-label="Main navigation">
+        <a href="#goals">What we practise</a>
+        <a href="#session">Sessions</a>
+        <a href="#coach">Coach</a>
+        <a href="#prices">Prices</a>
+        <a href="/">Learn Spanish</a>
+        <a class="btn" href="#start">Get a free English check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Practise the interview before the interview.</h1>
+          <p class="lead">Private English coaching for job interviews, meetings and emails. You speak, I listen, and we work on what is holding you back. Learners from every country are welcome.</p>
+          <div class="actions">
+            <a class="btn" href="#start">Get a free 20-minute English check</a>
+            <a class="btn line" href="#prices">See prices</a>
+          </div>
+          <p class="spanish" lang="es"><b>¿Hablas español? Yo también.</b> Si algo no queda claro en inglés, te lo explico en español.</p>
+        </div>
+
+        <div class="talk" id="talk">
+          <h2>See the difference</h2>
+          <div class="tabs" role="group" aria-label="Choose a work situation">
+            <button type="button" aria-pressed="true" data-k="interview">Interview</button>
+            <button type="button" aria-pressed="false" data-k="salary">Salary</button>
+            <button type="button" aria-pressed="false" data-k="meeting">Meeting</button>
+            <button type="button" aria-pressed="false" data-k="email">Email</button>
+          </div>
+          <div aria-live="polite">
+            <p class="cue"><span id="who">The interviewer asks:</span> <strong id="cue">“Tell me about yourself.”</strong></p>
+            <p class="say try"><span>First try</span><q id="try">I have 29 years and I am working in sales since five years.</q></p>
+            <p class="say better"><span>After practice</span><q id="better">I’m a sales manager with five years’ experience in software. I’m now looking for a role with international clients.</q></p>
+            <p class="why" id="why">Start with your job and experience, not your age. Then say what you want next.</p>
+          </div>
+          <button type="button" class="lang" id="lang" lang="es">Ver la explicación en español</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band goals" id="goals">
+      <div class="wrap">
+        <h2>Bring a real situation. We practise that one.</h2>
+        <div class="cols">
+          <div>
+            <h3>Interview English</h3>
+            <p>For when you have an interview soon, or you are applying for jobs in English.</p>
+            <ul>
+              <li>Talk about yourself and your experience clearly</li>
+              <li>Answer follow-up questions you didn’t prepare for</li>
+              <li>Buy time politely when you need to think</li>
+              <li>Discuss salary and ask good questions</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Business English</h3>
+            <p>For when you already use English at work and want to sound more professional.</p>
+            <ul>
+              <li>Join in and disagree politely in meetings</li>
+              <li>Write emails that are clear, friendly and formal enough</li>
+              <li>Handle calls with clients and managers</li>
+              <li>Make small talk before the meeting starts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="session">
+      <div class="wrap">
+        <h2>How a 50-minute session works</h2>
+        <p class="lead">Every session is one-to-one on Zoom, built around what you need that week.</p>
+        <ol class="bar">
+          <li><b>10 min</b><h3>Useful phrases</h3><p>Learn a few phrases for today’s situation, both casual and formal.</p></li>
+          <li><b>20 min</b><h3>Roleplay</h3><p>I play the interviewer, client or manager. You answer out loud, and then we try it again.</p></li>
+          <li><b>15 min</b><h3>Listening and follow-ups</h3><p>Handle questions you didn’t expect, at normal speaking speed.</p></li>
+          <li><b>5 min</b><h3>Real task</h3><p>Leave with one thing to do at work.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band coach" id="coach">
+      <div class="wrap">
+        <img src="/coach.jpg" width="768" height="1024" alt="Benito, the coach at CalleNomad" loading="lazy">
+        <div>
+          <h2>Hi, I’m Benito.</h2>
+          <p>I’m from the UK and I live in Barranquilla, Colombia. I coach people one-to-one online.</p>
+          <p>I learned Spanish as an adult, by using it every day. I know how it feels to understand the question, know the answer, and still freeze when it’s your turn to speak.</p>
+          <p>That is why we spend our time on real conversations. You make the mistakes with me first, where nothing is at risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="prices">
+      <div class="wrap">
+        <h2>Prices</h2>
+        <p class="lead">Start with the free check. If coaching isn’t right for you, I’ll tell you.</p>
+        <div class="offers">
+          <div class="offer">
+            <div><h3>English check</h3><p>One 20-minute video call</p></div>
+            <p>We talk, try one work situation, and find the two or three things to improve first.</p>
+            <div class="cost"><b>Free</b></div>
+          </div>
+          <div class="offer">
+            <div><h3>Interview Sprint</h3><p>3 private sessions over 1 to 2 weeks</p></div>
+            <p>Prepare your main answers, practise difficult questions, and do one full mock interview with feedback.</p>
+            <div class="cost"><b>$109</b><span>US dollars</span></div>
+          </div>
+          <div class="offer">
+            <div><h3>Business English</h3><p>6 private sessions over 6 weeks</p></div>
+            <p>Practise your own meetings, calls and emails. Send voice notes on WhatsApp between sessions and get feedback.</p>
+            <div class="cost"><b>$279</b><span>US dollars</span></div>
+          </div>
+        </div>
+        <p class="terms">You pay once and nothing renews. You can move a session free of charge with 24 hours’ notice, and you have 14 days to change your mind. Read the <a class="textlink" href="/refunds/">refund policy</a> and the <a class="textlink" href="/terms/">terms and conditions</a>.</p>
+      </div>
+    </section>
+
+    <section class="band faq" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div>
+          <details><summary>What level of English do I need?</summary><p>You should be able to have a simple conversation, even with mistakes. If you’re not sure, the free check will show us both.</p></details>
+          <details><summary>Do I need to speak Spanish?</summary><p>No. Sessions are in English, and learners from every country are welcome. If you do speak Spanish, I can use it to explain something difficult.</p></details>
+          <details><summary>My interview is in a few days. Can you help?</summary><p>Message me with the date and I’ll tell you honestly whether I have time. Even one or two sessions can be used to practise your main answers out loud.</p></details>
+          <details><summary>Will this get me the job?</summary><p>I can’t promise that. I can help you prepare, speak more clearly and practise under a little pressure. The decision belongs to the employer.</p></details>
+          <details><summary>What if we live in different time zones?</summary><p>I’m on Colombian time (UTC−5). Tell me your city and we’ll look for a time that works for both of us.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band start" id="start">
+      <div class="wrap">
+        <div>
+          <h2>Get your free 20‑minute English check</h2>
+          <p>Tell me what you need English for and which city you’re in. I’ll reply with some times for a call. You don’t have to buy anything afterwards.</p>
+        </div>
+        <!-- When a Cal.com event for the English check exists, make it the first button here -->
+        <div>
+          <a class="btn" href="https://wa.me/573502176541?text=Hi%20Benito%2C%20I%27d%20like%20a%20free%20English%20check.%20I%20need%20English%20for%3A%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+          <a class="btn" href="mailto:info@callenomad.com?subject=Free%20English%20check">Email info@callenomad.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <p>Want to learn Spanish instead? <a class="textlink" href="/">Go to Spanish coaching</a></p>
+      <p><a class="textlink" href="https://instagram.com/calle.nomad" target="_blank" rel="noopener noreferrer">Instagram (@calle.nomad)</a></p>
+    </div>
+    <div class="site-legal">
+      <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+      <nav aria-label="Policies">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/cookies/">Cookie policy</a>
+        <a href="/terms/">Terms and conditions</a>
+        <a href="/refunds/">Refund policy</a>
+        <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  {
+    const $ = id => document.getElementById(id);
+    const examples = {
+      interview: { who: 'The interviewer asks:', cue: '“Tell me about yourself.”',
+        try: 'I have 29 years and I am working in sales since five years.',
+        better: 'I’m a sales manager with five years’ experience in software. I’m now looking for a role with international clients.',
+        en: 'Start with your job and experience, not your age. Then say what you want next.',
+        es: 'Empieza por tu trabajo y tu experiencia, no por tu edad. Después di qué buscas ahora.' },
+      salary: { who: 'The interviewer asks:', cue: '“What salary are you looking for?”',
+        try: 'I want 3,000 dollars. It’s possible?',
+        better: 'Based on the role and my experience, I’m looking for around $3,000 a month. Is that within your range?',
+        en: 'Give your reason before the number, then ask a question. It sounds firm and polite.',
+        es: 'Da la razón antes de la cifra y termina con una pregunta. Suena firme y amable.' },
+      meeting: { who: 'A colleague says:', cue: '“Let’s launch on Monday.”',
+        try: 'I am not agree. It’s a bad idea.',
+        better: 'I see why Monday looks good, but I’m worried about testing. Could we look at Wednesday instead?',
+        en: 'Show that you understand, name the problem, then offer another option.',
+        es: 'Muestra que entiendes, explica el problema y ofrece otra opción.' },
+      email: { who: 'You need to write an email:', cue: 'A client hasn’t sent you a file.',
+        try: 'You didn’t send me the file. Send it today.',
+        better: 'I don’t seem to have received the file yet. Could you send it by 5 pm today, please?',
+        en: 'Describe the problem without blaming anyone. A clear time keeps the message direct.',
+        es: 'Describe el problema sin culpar a nadie. Una hora clara mantiene el mensaje directo.' }
+    };
+    let key = 'interview', spanish = false;
+    const draw = () => {
+      const x = examples[key];
+      for (const k of ['who', 'cue', 'try', 'better']) $(k).textContent = x[k];
+      $('why').textContent = spanish ? x.es : x.en;
+      $('why').lang = spanish ? 'es' : 'en';
+      $('lang').textContent = spanish ? 'Show the explanation in English' : 'Ver la explicación en español';
+      $('lang').lang = spanish ? 'en' : 'es';
+    };
+    const tabs = document.querySelectorAll('.tabs button');
+    tabs.forEach(b => b.addEventListener('click', () => {
+      key = b.dataset.k;
+      tabs.forEach(t => t.setAttribute('aria-pressed', String(t === b)));
+      draw();
+    }));
+    $('lang').addEventListener('click', () => { spanish = !spanish; draw(); });
+
+    const setMenu = open => { $('links').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', String(open)); };
+    $('menu').addEventListener('click', () => setMenu(!$('links').classList.contains('open')));
+    $('links').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && $('links').classList.contains('open')) { setMenu(false); $('menu').focus(); }
+    });
+  }
+  </script>
+</body>
+</html>

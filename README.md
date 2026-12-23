@@ -24,6 +24,7 @@ Contact: info@callenomad.com · Instagram @calle.nomad · WhatsApp +57 350 217 6
 | Path | What it is |
 | --- | --- |
 | `index.html` | Homepage (single file, inline CSS and JS) |
+| `english/` | Professional English coaching page: interview and business English. Leads arrive by WhatsApp or email |
 | `quiz/` | 60-second diagnostic; the email step is optional and posts to the Cloudflare Worker in `callenomad-automations/` only with consent |
 | `tools/` | Price checker and landlord translator (`data.json` holds prices and templates) |
 | `survival/` | Survival playbooks, generated from `data/survival_playbooks.json` |

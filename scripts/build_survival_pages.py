@@ -251,6 +251,7 @@ def build_sitemap(playbooks):
     today = datetime.now().strftime("%Y-%m-%d")
     urls = [
         ("https://callenomad.com/", "1.0", "weekly"),
+        ("https://callenomad.com/english/", "0.9", "monthly"),
         ("https://callenomad.com/survival/", "0.9", "weekly"),
         ("https://callenomad.com/quiz/", "0.8", "monthly"),
         ("https://callenomad.com/tools/", "0.8", "weekly"),
