@@ -4,23 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Street Spanish Readiness Diagnostic | CalleNomad</title>
-  <meta name="description" content="Take the 60-second Street Spanish Diagnostic to test your real-world survival score in Colombia & Latin America. Unlock your free 30-Word Nomad Guide.">
+  <meta name="description" content="Take the 60-second Street Spanish Diagnostic to see how you'd handle everyday Spanish in Colombia & Latin America. Free 30-word Nomad Street Guide included.">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://callenomad.com/quiz/">
   <meta property="og:url" content="https://callenomad.com/quiz/">
   <meta property="og:title" content="Street Spanish Readiness Diagnostic | CalleNomad">
-  <meta property="og:description" content="Are you paying the Gringo Tax? Find out your street score in 60 seconds.">
+  <meta property="og:description" content="How would you handle everyday street Spanish? Find out your score in 60 seconds.">
   <meta property="og:image" content="https://callenomad.com/og-image.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Google Fonts: Inter & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Shared styles: self-hosted fonts, focus ring, skip link, legal footer -->
+  <link rel="stylesheet" href="/assets/site.css">
 
   <style>
     :root {
@@ -35,10 +33,11 @@
 
       --text-main: #1E2229;
       --text-secondary: #4A4F58;
-      --text-muted: #717885;
+      --text-muted: #5F6570;
 
       --brand-coral: #D94E36;
-      --brand-coral-hover: #C23F28;
+      --brand-coral-strong: #B83A24; /* text and buttons: passes WCAG AA contrast */
+  --brand-coral-hover: #9E2F1B;
       --brand-green: #1E6F5C;
       --brand-green-subtle: rgba(30, 111, 92, 0.12);
 
@@ -199,7 +198,7 @@
 
     .badge-coral {
       background: rgba(217, 78, 54, 0.12);
-      color: var(--brand-coral);
+      color: var(--brand-coral-strong);
     }
 
     /* Step Views */
@@ -218,7 +217,7 @@
     }
 
     /* Typography */
-    h1.step-title, h2.step-title {
+    h2.step-title {
       font-family: var(--font-heading);
       font-size: clamp(1.6rem, 3.8vw, 2.1rem);
       font-weight: 800;
@@ -229,7 +228,7 @@
       margin-bottom: 12px;
     }
 
-    h3.question-title {
+    h2.question-title {
       font-family: var(--font-heading);
       font-size: clamp(1.2rem, 2.8vw, 1.45rem);
       font-weight: 700;
@@ -266,7 +265,6 @@
       border: 1.5px solid var(--border-medium);
       border-radius: var(--radius-md);
       transition: all var(--transition-fast);
-      outline: none;
     }
 
     .select-input:focus, .text-input:focus {
@@ -275,7 +273,78 @@
       box-shadow: 0 0 0 3px rgba(217, 78, 54, 0.15);
     }
 
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .consent-row input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--brand-coral-strong);
+    }
+
+    .form-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .consent-row a, .form-note a, .email-status a {
+      color: var(--brand-coral-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .field-error {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #991B1B;
+    }
+
+    .field-error:empty { display: none; }
+
+    .text-input[aria-invalid="true"] { border-color: #991B1B; }
+
+    .email-status {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .email-status:empty { display: none; }
+
+    .step-view h2:focus { outline: none !important; box-shadow: none !important; }
+
     /* Buttons */
+    .btn-secondary {
+      width: 100%;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--bg-surface); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+
     .btn-submit {
       width: 100%;
       padding: 16px 28px;
@@ -283,7 +352,7 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: #FFFFFF;
-      background: var(--brand-coral);
+      background: var(--brand-coral-strong);
       border: none;
       border-radius: var(--radius-md);
       cursor: pointer;
@@ -334,7 +403,7 @@
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--brand-coral);
+      background: var(--brand-coral-strong);
       border-radius: var(--radius-full);
       transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -381,7 +450,7 @@
     }
 
     .option-btn:hover .arrow-icon {
-      color: var(--brand-coral);
+      color: var(--brand-coral-strong);
       transform: translateX(3px);
     }
 
@@ -407,7 +476,7 @@
       font-family: var(--font-heading);
       font-size: 3.5rem;
       font-weight: 800;
-      color: var(--brand-coral);
+      color: var(--brand-coral-strong);
       line-height: 1.1;
       margin: 8px 0;
     }
@@ -433,7 +502,7 @@
     }
 
     .pdf-download-link:hover {
-      color: var(--brand-coral);
+      color: var(--brand-coral-strong);
     }
 
     /* Recommendation Cards Grid */
@@ -479,7 +548,7 @@
     }
 
     .rec-badge-coral {
-      background: var(--brand-coral);
+      background: var(--brand-coral-strong);
       color: #FFFFFF;
     }
 
@@ -516,7 +585,7 @@
     }
 
     .rec-btn-coral {
-      background: var(--brand-coral);
+      background: var(--brand-coral-strong);
       color: #FFFFFF;
       box-shadow: 0 4px 12px rgba(217, 78, 54, 0.25);
     }
@@ -548,9 +617,8 @@
       margin-top: auto;
     }
   </style>
-  <!-- Cloudflare Web Analytics + source capture (CalleNomad) -->
-  <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v){sessionStorage.setItem('cn_src',v.slice(0,40));}else if(!sessionStorage.getItem('cn_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('cn_src','ref:'+new URL(document.referrer).hostname);}}catch(e){}</script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89dcce674b964164918bc4d4f2c774d1"}'></script>
+  <!-- Cloudflare Web Analytics, with the visitor's opt-out respected -->
+  <script src="/assets/analytics.js" defer></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -569,11 +637,12 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Minimal Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="brand-logo" aria-label="CalleNomad Home">
+      <a href="/" class="brand-logo" aria-label="CalleNomad home">
         <svg class="brand-logo-mark" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M 69 33 A 29 29 0 1 0 69 71" fill="none" stroke="var(--text-main)" stroke-width="4.5" />
           <line x1="30" y1="70" x2="43.5" y2="56.5" stroke="var(--text-main)" stroke-width="3.5" />
@@ -586,27 +655,28 @@
       </a>
 
       <a href="/" class="header-back-link">
-        <span>&larr;</span>
+        <span aria-hidden="true">&larr;</span>
         <span>Back to Main Site</span>
       </a>
     </div>
   </header>
 
   <!-- Quiz Container -->
-  <main class="quiz-container">
+  <main id="main" class="quiz-container" tabindex="-1">
+    <h1 class="visually-hidden">Street Spanish Quiz</h1>
     <div class="quiz-card">
 
       <!-- STEP 1: INTRO -->
       <section id="stepIntro" class="step-view active">
         <div style="text-align: center;">
           <span class="badge badge-coral">60-Second Street Readiness Diagnostic</span>
-          <h1 class="step-title">Are You Paying the "Gringo Tax"? Test Your Street Spanish Score.</h1>
+          <h2 class="step-title" tabindex="-1">How Good Is Your Street Spanish?</h2>
           <p class="step-desc">
-            Find out how well you actually survive real-world Colombian & LatAm street interactions—plus unlock our free <strong>30-Word Nomad Street Guide PDF</strong>.
+            Four quick questions about real situations in Colombia and Latin America. You'll see your score at the end, with a free <strong>30-Word Nomad Street Guide PDF</strong>. No email needed.
           </p>
 
           <div style="text-align: left; max-width: 440px; margin: 0 auto 28px;">
-            <label for="frustrationSelect" class="input-label">First: What's your #1 frustration right now?</label>
+            <label for="frustrationSelect" class="input-label">First: what's your biggest frustration right now?</label>
             <select id="frustrationSelect" class="select-input">
               <option value="Negotiating Rent & Landlords">Negotiating Rent & Landlords</option>
               <option value="Dating & Nightlife Slang">Dating & Nightlife Slang</option>
@@ -627,56 +697,62 @@
           <span id="scenarioLabel">Scenario: Money & Taxis</span>
           <span id="questionCounter">Question 1 of 4</span>
         </div>
-        <div class="progress-bar-bg">
+        <div class="progress-bar-bg" aria-hidden="true">
           <div id="progressBarFill" class="progress-bar-fill" style="width: 25%;"></div>
         </div>
 
-        <h3 id="questionText" class="question-title">
+        <h2 id="questionText" class="question-title" tabindex="-1" aria-describedby="questionCounter">
           You hop in a taxi in Medellín and the driver says: 'Son cincuenta lucas, parce.' What is he asking for?
-        </h3>
+        </h2>
 
-        <div id="optionsContainer" class="options-list">
+        <div id="optionsContainer" class="options-list" role="group" aria-labelledby="questionText">
           <!-- Populated dynamically via JS -->
         </div>
       </section>
 
-      <!-- STEP 3: LEAD GATE FORM -->
+      <!-- STEP 3: OPTIONAL EMAIL -->
       <section id="stepGate" class="step-view">
         <div style="text-align: center; margin-bottom: 24px;">
-          <span class="badge badge-coral">Diagnostic Complete</span>
-          <h2 class="step-title" style="margin-top: 10px;">Your Street Survival Score Is Ready!</h2>
+          <span class="badge badge-coral">Quiz Complete</span>
+          <h2 class="step-title" style="margin-top: 10px;" tabindex="-1">Your Score Is Ready</h2>
           <p class="step-desc" style="margin-bottom: 0;">
-            Enter your email below to view your score breakdown and instantly unlock the <strong>30-Word Nomad Street Guide PDF</strong>.
+            Would you like it by email too, with a few tips? It's optional. You'll see your score and get the free PDF either way.
           </p>
         </div>
 
-        <form id="leadForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <form id="leadForm" novalidate style="display: flex; flex-direction: column; gap: 18px;">
           <div>
-            <label for="leadEmail" class="input-label">Your Email Address *</label>
-            <input type="email" id="leadEmail" required placeholder="you@nomadlife.com" class="text-input">
+            <label for="leadEmail" class="input-label">Your Email Address</label>
+            <input type="email" id="leadEmail" name="email" autocomplete="email" required placeholder="you@example.com" class="text-input" aria-describedby="emailError">
+            <div id="emailError" class="field-error" role="alert"></div>
           </div>
 
           <div>
-            <label for="leadWhatsapp" class="input-label">WhatsApp Number (Optional, for voice-note tips)</label>
-            <input type="tel" id="leadWhatsapp" placeholder="+1 (555) 000-0000 or Colombian mobile" class="text-input">
+            <div class="consent-row">
+              <input type="checkbox" id="leadConsent" name="consent" required aria-describedby="consentError">
+              <label for="leadConsent">I agree that CalleNomad can use my email address, quiz score and chosen frustration to send me my score and two follow-up emails with Spanish tips and offers. I can unsubscribe at any time.</label>
+            </div>
+            <div id="consentError" class="field-error" role="alert"></div>
           </div>
 
-          <button type="submit" id="submitLeadBtn" class="btn-submit" style="margin-top: 8px;">
-            <span>Unlock My Score + Free 30-Word PDF &rarr;</span>
-          </button>
+          <button type="submit" id="submitLeadBtn" class="btn-submit">Email Me My Score and Tips</button>
+          <button type="button" id="skipLeadBtn" class="btn-secondary">Skip and See My Score</button>
+
+          <p class="form-note">CalleNomad is run by Ben Chiverton-Hunt. The <a href="/privacy/" target="_blank" rel="noopener">privacy policy (opens in a new tab)</a> explains how we handle your data and how to have it deleted.</p>
         </form>
       </section>
 
       <!-- STEP 4: RESULTS & RECOMMENDATIONS -->
       <section id="stepResults" class="step-view">
+        <div id="emailStatus" class="email-status" role="status"></div>
+
         <div class="results-score-box">
-          <span class="score-label">Your Street Spanish Score</span>
-          <div id="scoreDisplay" class="score-number">75 / 100</div>
-          <p id="scoreVerdict" class="score-verdict">
-            🔥 Solid Street Baseline: You know key slang, but native-speed curveballs and accent habits are still holding you back.
-          </p>
-          <a href="/nomad-street-guide.pdf" download="CalleNomad-Street-Guide.pdf" target="_blank" rel="noopener noreferrer" class="pdf-download-link">
-            <span>📥 Download Your Free 30-Word Nomad Street Guide (PDF)</span>
+          <h2 class="score-label" id="resultsHeading" tabindex="-1">Your Street Spanish Score</h2>
+          <div id="scoreDisplay" class="score-number"></div>
+          <p id="scoreVerdict" class="score-verdict"></p>
+          <a href="/nomad-street-guide.pdf" download="CalleNomad-Street-Guide.pdf" class="pdf-download-link">
+            <span aria-hidden="true">📥</span>
+            <span>Download Your Free 30-Word Nomad Street Guide (PDF)</span>
           </a>
         </div>
 
@@ -685,9 +761,9 @@
           <div class="rec-card rec-card-primary">
             <div>
               <span id="recBadge" class="rec-card-badge rec-badge-coral">Recommended for You</span>
-              <h4 class="rec-card-title">Free 20-Min 1-on-1 Fluency Audit</h4>
+              <h3 class="rec-card-title">Free 20-Min 1-on-1 Fluency Audit</h3>
               <p class="rec-card-desc">
-                Hop on Zoom with Benito. We'll diagnose where you freeze up and map out a custom 6-week street simulation plan.
+                Hop on Zoom with Benito. We'll find where you get stuck and sketch out a plan. No pressure to buy.
               </p>
             </div>
             <a id="auditCalLink" href="https://cal.com/callenomad/20min" target="_blank" rel="noopener noreferrer" class="rec-btn rec-btn-coral">
@@ -698,14 +774,14 @@
           <!-- Card 2: $19 Audio Vault -->
           <div class="rec-card rec-card-secondary">
             <div>
-              <span class="rec-card-badge rec-badge-dark">Instant Self-Study ($19 USD)</span>
-              <h4 class="rec-card-title">The Anti-Gringo Tax Audio & Script Vault</h4>
+              <span class="rec-card-badge rec-badge-dark">Self-Study ($19 USD)</span>
+              <h3 class="rec-card-title">The Anti-Gringo Tax Audio & Script Vault</h3>
               <p class="rec-card-desc">
-                30 native-speed street audio clips + 5 copy-paste WhatsApp scripts for landlords, dates, and taxis. (100% credited if you join the Bootcamp later!)
+                30 audio clips (computer-generated voice for now) and 5 copy-paste WhatsApp scripts for landlords, dates, and taxis. The $19 comes off the price if you join 1-on-1 coaching later. <a href="/refunds/" style="text-decoration: underline;">14-day refund</a>.
               </p>
             </div>
             <a id="stripeVaultLink" href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" target="_blank" rel="noopener noreferrer" class="rec-btn rec-btn-dark">
-              Grab the Audio Vault ($19) &rarr;
+              Buy the Audio Vault ($19) &rarr;
             </a>
           </div>
         </div>
@@ -716,7 +792,17 @@
 
   <!-- Footer -->
   <footer class="quiz-footer">
-    <p>&copy; 2026 CalleNomad.com &bull; Practical Spanish for Digital Nomads &bull; <a href="/" style="text-decoration: underline;">Home</a></p>
+    <p>&copy; 2026 CalleNomad.com &bull; Practical Spanish for Digital Nomads</p>
+    <div class="site-legal">
+      <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+      <nav aria-label="Policies">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/cookies/">Cookie policy</a>
+        <a href="/terms/">Terms and conditions</a>
+        <a href="/refunds/">Refund policy</a>
+        <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
+      </nav>
+    </div>
   </footer>
 
   <!-- Quiz Script -->
@@ -724,8 +810,8 @@
     (function() {
       // Configuration Links
       const WEBHOOK_URL = "https://callenomad-automations.callenomad.workers.dev/webhooks/quiz";
-      const STRIPE_19_VAULT_LINK = "https://buy.stripe.com/9B628r7dUh1G8LndbAcV203";
-      const CAL_AUDIT_BASE_LINK = "https://cal.com/callenomad/20min";
+      // Identifies the consent wording above. Change it whenever that wording changes.
+      const CONSENT_VERSION = "2026-12-22";
 
       const QUESTIONS = [
         {
@@ -764,11 +850,11 @@
         {
           id: 4,
           scenario: "Real-Time Pressure",
-          question: "Be honest: What happens when a waiter or landlord speaks to you at 1.5x native speed and goes off-script?",
+          question: "Be honest: What happens when a waiter or landlord speaks to you fast and goes off-script?",
           options: [
             { text: "I freeze, smile awkwardly, and say 'Sí, gracias' hoping for the best", points: 10 },
             { text: "I try to translate word-for-word in my head using textbook grammar", points: 15 },
-            { text: "I catch the gist, but I sound robotic and get hit with the Gringo Tax", points: 20 },
+            { text: "I catch the gist, but I sound robotic when I answer", points: 20 },
             { text: "I handle it smoothly with local slang and filler words", points: 25 },
           ],
         },
@@ -778,7 +864,7 @@
       let currentQ = 0;
       let score = 0;
       let selectedPainPoint = "Negotiating Rent & Landlords";
-      let userEmail = "";
+      let sending = false;
 
       // DOM Elements
       const stepIntro = document.getElementById('stepIntro');
@@ -797,24 +883,24 @@
 
       const leadForm = document.getElementById('leadForm');
       const leadEmail = document.getElementById('leadEmail');
-      const leadWhatsapp = document.getElementById('leadWhatsapp');
+      const leadConsent = document.getElementById('leadConsent');
+      const emailError = document.getElementById('emailError');
+      const consentError = document.getElementById('consentError');
+      const emailStatus = document.getElementById('emailStatus');
+      const skipLeadBtn = document.getElementById('skipLeadBtn');
       const submitLeadBtn = document.getElementById('submitLeadBtn');
 
       const scoreDisplay = document.getElementById('scoreDisplay');
       const scoreVerdict = document.getElementById('scoreVerdict');
       const recBadge = document.getElementById('recBadge');
-      const auditCalLink = document.getElementById('auditCalLink');
-      const stripeVaultLink = document.getElementById('stripeVaultLink');
-
-      // Set Stripe link
-      if (stripeVaultLink && STRIPE_19_VAULT_LINK) {
-        stripeVaultLink.href = STRIPE_19_VAULT_LINK;
-      }
 
       function showStep(stepEl) {
         [stepIntro, stepQuiz, stepGate, stepResults].forEach(s => s.classList.remove('active'));
         stepEl.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Move keyboard and screen reader users to the new step
+        const heading = stepEl.querySelector('h2');
+        if (heading) heading.focus({ preventScroll: true });
       }
 
       // Step 1 -> Step 2
@@ -838,7 +924,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'option-btn';
-          btn.innerHTML = `<span>${opt.text}</span><span class="arrow-icon">&rarr;</span>`;
+          btn.innerHTML = `<span>${opt.text}</span><span class="arrow-icon" aria-hidden="true">&rarr;</span>`;
           btn.addEventListener('click', () => handleAnswer(opt.points));
           optionsContainer.appendChild(btn);
         });
@@ -849,64 +935,83 @@
         if (currentQ + 1 < QUESTIONS.length) {
           currentQ++;
           renderQuestion();
+          questionText.focus({ preventScroll: true });
         } else {
           showStep(stepGate);
         }
       }
 
       // Step 3 -> Step 4
+      function showResults(message) {
+        scoreDisplay.textContent = `${score} / 100`;
+        scoreVerdict.textContent = score < 60
+          ? "You know some basics. Fast talkers and off-script moments are the next thing to practice."
+          : "A solid baseline: you know key slang. Speed and listening are the next thing to practice.";
+        recBadge.textContent = `For ${selectedPainPoint}`;
+        emailStatus.textContent = message;
+        showStep(stepResults);
+      }
+
+      function setError(input, errorEl, message) {
+        errorEl.textContent = message;
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+
+      leadEmail.addEventListener('input', () => setError(leadEmail, emailError, ''));
+      leadConsent.addEventListener('change', () => setError(leadConsent, consentError, ''));
+
+      // Nothing is sent or saved when the visitor skips this step
+      skipLeadBtn.addEventListener('click', () => showResults(''));
+
       leadForm.addEventListener('submit', async function(e) {
         e.preventDefault();
-        userEmail = leadEmail.value.trim();
-        const userWhatsapp = leadWhatsapp.value.trim();
+        if (sending) return;
 
+        const email = leadEmail.value.trim();
+        const emailOk = email !== '' && leadEmail.checkValidity();
+        const consentOk = leadConsent.checked;
+        setError(leadEmail, emailError, emailOk ? '' : 'Enter an email address, such as you@example.com.');
+        setError(leadConsent, consentError, consentOk ? '' : 'Tick the box so we can email you, or choose "Skip and See My Score".');
+        if (!emailOk) { leadEmail.focus(); return; }
+        if (!consentOk) { leadConsent.focus(); return; }
+
+        sending = true;
         submitLeadBtn.disabled = true;
-        submitLeadBtn.innerHTML = '<span>Calculating Score...</span>';
+        skipLeadBtn.disabled = true;
+        submitLeadBtn.textContent = 'Sending...';
 
-        const leadPayload = {
-          email: userEmail,
-          whatsapp: userWhatsapp,
-          painPoint: selectedPainPoint,
-          streetScore: score,
-          timestamp: new Date().toISOString(),
-          source: (function(){ try { return sessionStorage.getItem('cn_src') || 'direct'; } catch (e) { return 'direct'; } })()
-        };
-
-        // Non-blocking Webhook dispatch (if configured)
-        if (WEBHOOK_URL && WEBHOOK_URL.startsWith('http')) {
-          try {
-            await fetch(WEBHOOK_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(leadPayload)
-            });
-          } catch (err) {
-            console.warn('Webhook dispatch failed (non-blocking):', err);
-          }
-        }
-
-        // Save locally as backup
+        let message = "We couldn't send the email, but here's your score. You can still download the guide below.";
         try {
-          localStorage.setItem('callenomad_last_lead', JSON.stringify(leadPayload));
-        } catch (e) {}
-
-        // Populate Results
-        scoreDisplay.textContent = `${score} / 100`;
-        if (score < 60) {
-          scoreVerdict.textContent = "⚠️ High Gringo Tax Vulnerability: You know some basics, but fast street talkers and off-script situations leave you exposed.";
-        } else {
-          scoreVerdict.textContent = "🔥 Solid Street Baseline: You know key slang, but native-speed curveballs and accent habits are still holding you back.";
+          const response = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: email,
+              painPoint: selectedPainPoint,
+              streetScore: score,
+              timestamp: new Date().toISOString(),
+              marketingConsent: true,
+              consentVersion: CONSENT_VERSION
+            }),
+            signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
+          });
+          if (response.ok) {
+            const result = await response.json().catch(() => ({}));
+            message = result.duplicate
+              ? "We've emailed this address before, so we won't send the same emails again. Here's your new score."
+              : 'Thanks. Your score is on its way to your inbox.';
+          }
+        } catch (err) {
+          console.warn('Could not send the quiz email:', err);
         }
 
-        recBadge.textContent = `Recommended for ${selectedPainPoint}`;
-        auditCalLink.href = `${CAL_AUDIT_BASE_LINK}?email=${encodeURIComponent(userEmail)}`;
-        if (stripeVaultLink) {
-          stripeVaultLink.href = `${STRIPE_19_VAULT_LINK}?prefilled_email=${encodeURIComponent(userEmail)}`;
-        }
-
+        sending = false;
         submitLeadBtn.disabled = false;
-        submitLeadBtn.innerHTML = '<span>Unlock My Score + Free 30-Word PDF &rarr;</span>';
-        showStep(stepResults);
+        skipLeadBtn.disabled = false;
+        submitLeadBtn.textContent = 'Email Me My Score and Tips';
+        leadForm.reset();
+        showResults(message);
       });
 
     })();

@@ -2,13 +2,13 @@
   {
     "slug": "negotiate-rent-medellin-spanish",
     "metaTitle": "How to Negotiate Rent in Medellín: The Anti-Gringo Tax Playbook",
-    "metaDescription": "Master real Paisa Spanish to negotiate monthly leases in El Poblado and Laureles. Avoid paying double with native scripts and audio breakdowns.",
-    "h1": "How to Negotiate Rent in Medellín: Stop Paying the Gringo Tax",
+    "metaDescription": "Practice Paisa Spanish for negotiating monthly leases in El Poblado and Laureles, with WhatsApp scripts and audio clips.",
+    "h1": "How to Negotiate Rent in Medellín Without the Gringo Tax",
     "city": "Medellín",
     "cityBadge": "Medellín (El Poblado & Laureles)",
     "readTime": "6 min read",
     "updatedDate": "November 2026",
-    "introHook": "Arriving in Medellín and renting an apartment through Facebook groups or direct landlords often triggers an automatic 30-50% surcharge if you speak textbook tourist Spanish. Landlords immediately identify newcomers. When you use authentic Paisa phrasing and business etiquette, you signal local experience and command fair local pricing.",
+    "introHook": "Arriving in Medellín and renting an apartment through Facebook groups or direct landlords can mean being quoted more if you're clearly new in town. There's no guaranteed way around that, but asking clearly and politely in local Spanish makes it easier to compare prices, ask what's included, and negotiate.",
     "comparisonRows": [
       {
         "intent": "Asking for the best price / discount",
@@ -130,7 +130,7 @@
       },
       {
         "question": "Should I sign a written contract as a digital nomad?",
-        "answer": "Yes. Always ask for a simple bilingual contract specifying the monthly rate, included utilities (servicios), security deposit terms (depósito), and checkout date."
+        "answer": "Yes. Ask for a written contract you can read, specifying the monthly rate, included utilities (servicios), security deposit terms (depósito), and checkout date. This is general information, not legal advice, so get a lawyer or adviser to check anything you're unsure about."
       }
     ]
   },
@@ -143,7 +143,7 @@
     "cityBadge": "Nationwide (Bogotá / Medellín / Cali)",
     "readTime": "5 min read",
     "updatedDate": "November 2026",
-    "introHook": "Getting into a yellow taxi or hailing an InDrive in Colombia can be stressful if you freeze up when the driver asks for route preferences or says they don't have change. Knowing the exact street phrases for cash exchange, turns, and pickup notes keeps rides smooth, safe, and priced fairly.",
+    "introHook": "Getting into a yellow taxi or hailing an InDrive in Colombia can be stressful if you freeze up when the driver asks for route preferences or says they don't have change. Knowing the exact street phrases for cash exchange, turns, and pickup notes helps rides go smoothly.",
     "comparisonRows": [
       {
         "intent": "Asking if the driver has change for a 50k bill",
@@ -256,7 +256,7 @@
     "faqs": [
       {
         "question": "Are yellow taxis safe in Colombia?",
-        "answer": "In Medellín and smaller cities they are generally safe and metered. In Bogotá, hailing off the street at night is discouraged; using apps like InDrive, Uber, or Cabify is safer and records the route."
+        "answer": "Many people use them every day, but street hailing carries some risk, especially at night. Booking through an app or asking your building or hotel to call a taxi gives you a record of the ride. Check your government's current travel advice too."
       },
       {
         "question": "What should I do if a driver claims to have no change?",
@@ -267,7 +267,7 @@
   {
     "slug": "dating-whatsapp-slang-colombia",
     "metaTitle": "Colombian Dating & WhatsApp Slang: Flirting Phrases for Expats",
-    "metaDescription": "Decode Colombian WhatsApp flirting, dating culture, and text slang. Real examples from Medellín and Bogotá with native audio.",
+    "metaDescription": "Decode Colombian WhatsApp flirting, dating culture, and text slang. Example messages and audio clips.",
     "h1": "Colombian Dating & WhatsApp Spanish: How to Chat Like a Local",
     "city": "Medellín & Bogotá",
     "cityBadge": "Medellín / Bogotá",
@@ -408,7 +408,7 @@
     "cityBadge": "Medellín / Bogotá / Coffee Triangle",
     "readTime": "5 min read",
     "updatedDate": "November 2026",
-    "introHook": "Colombia produces world-class Arabica coffee, but walking into a local neighborhood panadería versus a third-wave cafe in Laureles or Chapinero requires totally different vocabulary. Ordering a \"café grande\" will get you confused stares. Here is the exact vocabulary to get the perfect cup every single time.",
+    "introHook": "Colombia produces world-class Arabica coffee, but walking into a local neighborhood panadería versus a third-wave cafe in Laureles or Chapinero requires totally different vocabulary. Ordering a \"café grande\" will get you confused stares. Here is the exact vocabulary to get the cup you want.",
     "comparisonRows": [
       {
         "intent": "Ordering a black street drip coffee",
@@ -584,7 +584,7 @@
         "question": "If a friend tells you \"Esa camiseta cuesta 50 lucas\", how much is it?",
         "options": [
           {
-            "text": "50,000 Colombian Pesos (approx. -13 USD)",
+            "text": "50,000 Colombian Pesos (approx. $12-13 USD)",
             "correct": true,
             "feedback": "Exacto! 1 luca = 1,000 pesos."
           },

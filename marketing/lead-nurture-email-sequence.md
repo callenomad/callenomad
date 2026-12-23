@@ -1,6 +1,8 @@
 # CalleNomad Email Sequences & Outreach Templates
 
-This document contains high-converting email templates for two core funnels:
+**Before you send any of these:** only email people who agreed to it, include an unsubscribe link and a postal address, and don't add customer stories unless they are true and the customer has agreed in writing.
+
+This document contains email templates for two core funnels:
 1. **Lead Magnet Nurture Sequence (4 Emails)**: For digital nomads who download the *Street Spanish Field Manual*.
 2. **Post-Audit Sales Sequence (2 Emails)**: For prospects who complete the 20-Minute Fluency Audit.
 3. **Community Outreach Copy**: Plug-and-play posts for Nomad WhatsApp Groups, Reddit, and Facebook expat communities.
@@ -97,20 +99,16 @@ This document contains high-converting email templates for two core funnels:
 
 > Hey {{First Name}},
 > 
-> Quick story:
+> Imagine you've spent 6 months learning Spanish in Medellín. You're used to asking *"¿Me regala...?"* and calling people *"parce"*.
 > 
-> A student of ours spent 6 months learning Colombian Spanish in Medellín. He got great at asking *"¿Me regala...?"* and calling people *"parce"*.
+> Then you land in Buenos Aires and ask for *"¿Me regala un agua?"*
 > 
-> Then he landed in Buenos Aires.
-> 
-> On day one, he asked a Porteño kiosk owner: *"¿Me regala un agua?"*
-> 
-> The kiosk owner frowned and said: *"Acá no regalamos nada, pibe. Hay que pagar."* ("We don't give away anything for free here, kid. You have to pay.")
+> In Colombia that's a polite way to order. In Argentina it can sound as if you're asking for free water.
 > 
 > **Street Spanish is hyper-regional.**
 > * What makes you sound polite in Medellín sounds weird in Argentina.
 > * What’s casual banter in CDMX (*"¿Qué onda, carnal?"*) makes zero sense in Madrid.
-> * And if you don't know the Argentine *voseo* (*vos tenés, vos querés*), you'll struggle with 80% of daily banter in BA.
+> * And if you don't know the Argentine *voseo* (*vos tenés, vos querés*), you'll struggle with a lot of daily banter in BA.
 > 
 > At CalleNomad, we don't teach "neutral Latin American Spanish" because neutral Spanish doesn't exist on the street. We train you specifically in the slang, cadence, and cultural rules of your exact hub.
 > 
@@ -123,26 +121,24 @@ This document contains high-converting email templates for two core funnels:
 
 ---
 
-### Email 4: Case Study / Final Invitation
+### Email 4: Final Invitation
 * **Timing:** Send 6 days after Email 1.
 * **Subject Line Options:**
-  * `From "Duolingo tourist" to negotiating an apartment lease in 6 weeks`
-  * `How Mark escaped the expat bubble in CDMX`
+  * `Want a hand getting out of the expat bubble?`
+  * `Last note from me: your free Fluency Audit`
 
 **Body:**
 
 > Hey {{First Name}},
 > 
-> When Mark (a software engineer from Seattle) moved to Mexico City, he was stuck in what most nomads experience:
+> If you mostly speak English where you live, you're not alone. It's easy to end up in the same few cafes with the same few people.
 > 
-> Living in Condesa, eating at English-friendly spots, and hanging out 100% with other remote workers. He felt like an outsider in his own neighborhood.
+> The **Street Smart Bootcamp** is 6 private sessions built around the conversations you want to have, such as:
+> * messaging your landlord about a repair or your lease
+> * ordering without switching to English
+> * joining a local meetup or class
 > 
-> 6 weeks into the **Street Smart Bootcamp**, here’s what changed:
-> * He negotiated a 6-month lease extension directly with his Mexican landlord over WhatsApp (saving $200/mo).
-> * He ordered daily street tacos using Chilango slang with zero English fallback.
-> * He started attending local bouldering and tech meetups conducted entirely in Spanish.
-> 
-> You don't need years of academic study to get these results. You just need 50 minutes a week of tactical, street-specific coaching + weekly missions.
+> You practice between sessions with short weekly missions and voice-note feedback. How far you get depends on where you start and how much you practice.
 > 
 > I have a few openings this week for our free 20-minute fluency audit:
 > 
@@ -175,7 +171,7 @@ This document contains high-converting email templates for two core funnels:
 > 3. **Street goal:** {{Note_3, e.g., handling apartment repairs, ordering without English}}
 > 
 > **My Recommendation for You:**
-> Based on your timeline, I recommend **{{Program_Name, e.g., The Street Smart Bootcamp ($399 USD)}}**.
+> Based on your timeline, I recommend **{{Program_Name, e.g., The Street Smart Bootcamp ($279 USD)}}**.
 > 
 > What you’ll get:
 > * 6 weekly private 1-on-1 sessions focused 100% on {{City_Name}} street scenarios.

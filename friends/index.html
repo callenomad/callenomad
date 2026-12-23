@@ -10,10 +10,8 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Shared styles: self-hosted fonts, focus ring, skip link, legal footer -->
+  <link rel="stylesheet" href="/assets/site.css">
 
   <style>
 :root {
@@ -27,10 +25,11 @@
 
   --text-main: #1E2229;
   --text-secondary: #4A4F58;
-  --text-muted: #717885;
+  --text-muted: #5F6570;
 
   --brand-coral: #D94E36;
-  --brand-coral-hover: #C23F28;
+  --brand-coral-strong: #B83A24; /* text and buttons: passes WCAG AA contrast */
+  --brand-coral-hover: #9E2F1B;
   --brand-coral-light: rgba(217, 78, 54, 0.08);
   --brand-green: #1E6F5C;
   --brand-green-light: rgba(30, 111, 92, 0.08);
@@ -134,7 +133,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   background: var(--brand-coral-light);
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -199,7 +198,7 @@ a {
 }
 
 .currency-btn.active {
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF;
   box-shadow: var(--shadow-sm);
 }
@@ -245,7 +244,7 @@ a {
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF;
   font-size: 0.725rem;
   font-weight: 800;
@@ -353,7 +352,7 @@ a {
 }
 
 .cta-btn-primary {
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF !important;
   box-shadow: 0 4px 14px rgba(217, 78, 54, 0.25);
 }
@@ -384,7 +383,7 @@ a {
   margin-bottom: 3.5rem;
 }
 
-.info-banner h3 {
+.info-banner h2 {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
@@ -406,7 +405,7 @@ a {
   }
 }
 
-.info-item h4 {
+.info-item h3 {
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
@@ -427,28 +426,28 @@ a {
   color: var(--text-muted);
 }
   </style>
-  <!-- Cloudflare Web Analytics + source capture (CalleNomad) -->
-  <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v){sessionStorage.setItem('cn_src',v.slice(0,40));}else if(!sessionStorage.getItem('cn_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('cn_src','ref:'+new URL(document.referrer).hostname);}}catch(e){}</script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89dcce674b964164918bc4d4f2c774d1"}'></script>
+  <!-- Cloudflare Web Analytics, with the visitor's opt-out respected -->
+  <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Minimal Header -->
   <header class="private-header">
     <div class="header-container">
-      <a href="/" class="logo-group">
+      <a href="/" class="logo-group" aria-label="CalleNomad home">
         <span>Calle<span class="logo-accent">Nomad</span></span>
       </a>
       <div class="private-badge-pill">
-        <span>🔒</span> Friends & Family Rate
+        <span aria-hidden="true">🔒</span> Friends & Family Rate
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="page-container">
+  <main id="main" class="page-container" tabindex="-1">
     <div class="hero-box">
-      <div class="hero-tag">❤️ Inner Circle Invitation</div>
+      <div class="hero-tag"><span aria-hidden="true">❤️</span> Inner Circle Invitation</div>
       <h1 class="hero-title">Friends & Family Spanish Coaching</h1>
       <p class="hero-subtitle">
         Private 1-on-1 street Spanish coaching tailored directly to your life, travel, and goals. 
@@ -458,13 +457,13 @@ a {
 
     <!-- Currency Switcher -->
     <div class="currency-toggle-wrapper">
-      <span class="currency-label">Select currency:</span>
-      <div class="currency-switch-box">
-        <button type="button" class="currency-btn active" id="btnGbp" onclick="setCurrency('gbp')">
-          <span>🇬🇧</span> GBP (£)
+      <span class="currency-label" id="currencyLabel">Select currency:</span>
+      <div class="currency-switch-box" role="group" aria-labelledby="currencyLabel">
+        <button type="button" class="currency-btn active" id="btnGbp" aria-pressed="true" onclick="setCurrency('gbp')">
+          <span aria-hidden="true">🇬🇧</span> GBP (£)
         </button>
-        <button type="button" class="currency-btn" id="btnUsd" onclick="setCurrency('usd')">
-          <span>🇺🇸</span> USD ($)
+        <button type="button" class="currency-btn" id="btnUsd" aria-pressed="false" onclick="setCurrency('usd')">
+          <span aria-hidden="true">🇺🇸</span> USD ($)
         </button>
       </div>
     </div>
@@ -483,30 +482,30 @@ a {
             <span class="price-denom" id="p4Denom">GBP</span>
           </div>
           <div class="price-subtext" id="p4Subtext">
-            <span>✓</span> Just £25 per 50-minute session
+            <span aria-hidden="true">✓</span> Just £25 per 50-minute session
           </div>
 
           <ul class="pkg-features">
-            <li><span class="check">✓</span> <strong>4 Private 1-on-1 sessions</strong> (50 minutes each)</li>
-            <li><span class="check">✓</span> Customized to your immediate speaking gaps and travel plans</li>
-            <li><span class="check">✓</span> <strong>WhatsApp voice note support</strong> between lessons for real-time feedback</li>
-            <li><span class="check">✓</span> High-yield street Spanish cheat sheet on your phone</li>
-            <li><span class="check">✓</span> <strong>Flexible booking:</strong> reschedule easily with 24 hours notice</li>
-            <li><span class="check">✓</span> <strong>Zero expiration:</strong> use your sessions whenever you need them</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>4 Private 1-on-1 sessions</strong> (50 minutes each)</li>
+            <li><span class="check" aria-hidden="true">✓</span> Customized to your immediate speaking gaps and travel plans</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>WhatsApp voice note support</strong> between lessons for feedback</li>
+            <li><span class="check" aria-hidden="true">✓</span> High-yield street Spanish cheat sheet on your phone</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>Flexible booking:</strong> reschedule easily with 24 hours notice</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>Zero expiration:</strong> use your sessions whenever you need them</li>
           </ul>
         </div>
 
         <a id="btn4Lessons" href="https://wa.me/573502176541?text=Hey%20Benito!%20I%27d%20love%20to%20grab%20the%204-lesson%20Friends%20%26%20Family%20package%20(%C2%A3100).%20Let%27s%20set%20it%20up!" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-outline">
-          <span>💬</span> Claim 4 Lessons via WhatsApp
+          <span aria-hidden="true">💬</span> Message to Book 4 Lessons
         </a>
       </div>
 
       <!-- 10 Lessons Card (Featured) -->
       <div class="package-card featured">
-        <div class="featured-pill">⭐ Best Value • Most Popular</div>
+        <div class="featured-pill">Lowest Price per Session</div>
         <div>
           <h2 class="pkg-title">10 Lessons</h2>
-          <p class="pkg-description">The full conversational immersion. Move beyond memorizing phrases to thinking, joking, and conversing naturally in authentic Spanish.</p>
+          <p class="pkg-description">The full conversational immersion. Move beyond memorizing phrases to joking, chatting and thinking in Spanish.</p>
           
           <div class="price-row">
             <span class="price-curr" id="p10Curr">£</span>
@@ -514,41 +513,41 @@ a {
             <span class="price-denom" id="p10Denom">GBP</span>
           </div>
           <div class="price-subtext" id="p10Subtext">
-            <span>✓</span> Best value — just £22 per 50-minute session
+            <span aria-hidden="true">✓</span> Just £22 per 50-minute session
           </div>
 
           <ul class="pkg-features">
-            <li><span class="check">✓</span> <strong>10 Private 1-on-1 sessions</strong> (50 minutes each)</li>
-            <li><span class="check">✓</span> Deep street conversational fluency & active listening training</li>
-            <li><span class="check">✓</span> <strong>Unlimited WhatsApp voice coaching</strong> for pronunciation & slang</li>
-            <li><span class="check">✓</span> Real-world roleplay: cafe banter, taxi navigation, landlord negotiations</li>
-            <li><span class="check">✓</span> Personalized curriculum adapted to your work and interests</li>
-            <li><span class="check">✓</span> <strong>Priority scheduling</strong> with flexible booking calendar</li>
-            <li><span class="check">✓</span> <strong>Zero expiration:</strong> learn at whatever pace suits you</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>10 Private 1-on-1 sessions</strong> (50 minutes each)</li>
+            <li><span class="check" aria-hidden="true">✓</span> Conversation practice & active listening training</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>Unlimited WhatsApp voice coaching</strong> for pronunciation & slang</li>
+            <li><span class="check" aria-hidden="true">✓</span> Real-world roleplay: cafe banter, taxi navigation, landlord negotiations</li>
+            <li><span class="check" aria-hidden="true">✓</span> Personalized curriculum adapted to your work and interests</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>Priority scheduling</strong> with flexible booking calendar</li>
+            <li><span class="check" aria-hidden="true">✓</span> <strong>Zero expiration:</strong> learn at whatever pace suits you</li>
           </ul>
         </div>
 
         <a id="btn10Lessons" href="https://wa.me/573502176541?text=Hey%20Benito!%20I%27d%20love%20to%20grab%20the%2010-lesson%20Friends%20%26%20Family%20package%20(%C2%A3220).%20Let%27s%20set%20it%20up!" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-          <span>💬</span> Claim 10 Lessons via WhatsApp
+          <span aria-hidden="true">💬</span> Message to Book 10 Lessons
         </a>
       </div>
     </div>
 
     <!-- How It Works & Payment Info -->
     <div class="info-banner">
-      <h3><span>💡</span> How It Works</h3>
+      <h2><span aria-hidden="true">💡</span> How It Works</h2>
       <div class="info-grid">
         <div class="info-item">
-          <h4>1. Message to Claim</h4>
-          <p>Tap either button above to shoot Benito a quick WhatsApp message to lock in your private rate.</p>
+          <h3>1. Send a Message</h3>
+          <p>Tap either button above to message Benito on WhatsApp. Messaging doesn't commit you to buy.</p>
         </div>
         <div class="info-item">
-          <h4>2. Simple Payment</h4>
+          <h3>2. Simple Payment</h3>
           <p>Pay easily via UK Bank Transfer, Monzo, Revolut, or Credit/Debit card in GBP or USD.</p>
         </div>
         <div class="info-item">
-          <h4>3. Book Your Times</h4>
-          <p>Receive your private Cal.com calendar link to pick slots that fit your weekly schedule perfectly.</p>
+          <h3>3. Book Your Times</h3>
+          <p>Receive your private Cal.com calendar link to pick slots that fit your week. You have 14 days to change your mind: see the <a href="/refunds/" style="text-decoration: underline;">refund policy</a>.</p>
         </div>
       </div>
     </div>
@@ -560,11 +559,24 @@ a {
     </footer>
   </main>
 
+  <footer class="site-legal">
+    <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+    <nav aria-label="Policies">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/cookies/">Cookie policy</a>
+      <a href="/terms/">Terms and conditions</a>
+      <a href="/refunds/">Refund policy</a>
+      <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
+    </nav>
+  </footer>
+
   <script>
     var currentCurrency = 'gbp';
 
     function setCurrency(curr) {
       currentCurrency = curr;
+      document.getElementById('btnGbp').setAttribute('aria-pressed', String(curr !== 'usd'));
+      document.getElementById('btnUsd').setAttribute('aria-pressed', String(curr === 'usd'));
       var btnGbp = document.getElementById('btnGbp');
       var btnUsd = document.getElementById('btnUsd');
       var p4Curr = document.getElementById('p4Curr');
@@ -586,13 +598,13 @@ a {
         p4Curr.textContent = '$';
         p4Amount.textContent = '140';
         p4Denom.textContent = 'USD';
-        p4Subtext.innerHTML = '<span>✓</span> Just $35 per 50-minute session';
+        p4Subtext.innerHTML = '<span aria-hidden="true">✓</span> Just $35 per 50-minute session';
         btn4.href = 'https://wa.me/573502176541?text=' + encodeURIComponent("Hey Benito! I'd love to grab the 4-lesson Friends & Family package ($140 USD). Let's set it up!");
 
         p10Curr.textContent = '$';
         p10Amount.textContent = '295';
         p10Denom.textContent = 'USD';
-        p10Subtext.innerHTML = '<span>✓</span> Best value — just $29.50 per 50-minute session';
+        p10Subtext.innerHTML = '<span aria-hidden="true">✓</span> Just $29.50 per 50-minute session';
         btn10.href = 'https://wa.me/573502176541?text=' + encodeURIComponent("Hey Benito! I'd love to grab the 10-lesson Friends & Family package ($295 USD). Let's set it up!");
       } else {
         btnGbp.classList.add('active');
@@ -601,13 +613,13 @@ a {
         p4Curr.textContent = '£';
         p4Amount.textContent = '100';
         p4Denom.textContent = 'GBP';
-        p4Subtext.innerHTML = '<span>✓</span> Just £25 per 50-minute session';
+        p4Subtext.innerHTML = '<span aria-hidden="true">✓</span> Just £25 per 50-minute session';
         btn4.href = 'https://wa.me/573502176541?text=' + encodeURIComponent("Hey Benito! I'd love to grab the 4-lesson Friends & Family package (£100). Let's set it up!");
 
         p10Curr.textContent = '£';
         p10Amount.textContent = '220';
         p10Denom.textContent = 'GBP';
-        p10Subtext.innerHTML = '<span>✓</span> Best value — just £22 per 50-minute session';
+        p10Subtext.innerHTML = '<span aria-hidden="true">✓</span> Just £22 per 50-minute session';
         btn10.href = 'https://wa.me/573502176541?text=' + encodeURIComponent("Hey Benito! I'd love to grab the 10-lesson Friends & Family package (£220). Let's set it up!");
       }
     }

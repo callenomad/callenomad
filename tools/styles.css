@@ -16,11 +16,11 @@
 
   --text-main: #1E2229;
   --text-muted: #4A4F58;
-  --text-subtle: #717885;
+  --text-subtle: #5F6570;
 
   --brand-coral: #D94E36;
-  --accent-orange: #D94E36;
-  --accent-orange-hover: #C23F28;
+  --accent-orange: #B83A24;
+  --accent-orange-hover: #9E2F1B;
   --accent-orange-subtle: rgba(217, 78, 54, 0.08);
 
   --verdict-green: #1E6F5C;
@@ -172,6 +172,21 @@ label {
   font-weight: 600;
   color: var(--text-main);
   margin-bottom: 6px;
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--verdict-red);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.text-control[aria-invalid="true"] {
+  border-color: var(--verdict-red);
 }
 
 .input-help {

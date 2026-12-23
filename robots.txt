@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /archive/
+Disallow: /marketing/
+Disallow: /docs/
 Disallow: /go/
 
 Sitemap: https://callenomad.com/sitemap.xml

@@ -1,7 +1,7 @@
 # CalleNomad: Program Prospectus & One-Pager
 
 **Street Spanish for Digital Nomads & Remote Professionals**  
-*1-on-1 Tactical Fluency Coaching for Latin America & Spain*
+*1-on-1 Practical Spanish Coaching for Latin America*
 
 ---
 
@@ -29,18 +29,14 @@ We do not do grammar drills or conjugation charts. Every 50-minute private coach
 
 | Program | Best For | Format & Inclusions | Investment |
 | :--- | :--- | :--- | :--- |
-| **The Quick Start: Arrival Basics** | Nomads landing in a new city within the next 14 days who need immediate street survival skills. | • **2 Weeks** total duration<br>• **3 Private Live Sessions** (50 min each)<br>• City-specific survival phrasebook<br>• Coffee, Uber & Airbnb roleplay mastery | **$129 USD**<br>*(One-time)* |
-| **The Street Smart Bootcamp** *(Recommended)* | Remote workers staying 1–6 months who want to break out of the expat bubble and speak confidently with locals. | • **6 Weeks** total duration<br>• **6 Private Live Sessions** (50 min each)<br>• **Async WhatsApp Voice Coaching** (send voice notes throughout the week)<br>• Weekly Street Missions & Accent Correction<br>• Cultural & slang decoders for your specific hub | **$399 USD**<br>*(or 2x $210)* |
-| **The Complete Insider** | Founders, long-term expats, and executives seeking complete conversational ease, local humor, and fluency. | • **12 Weeks** total duration<br>• **24 Private Live Sessions** (2x weekly)<br>• **Unlimited On-Demand WhatsApp Support** (ask before a meeting or date)<br>• Contract & apartment negotiation coaching<br>• Personal coach dedicated to your dialect | **$1,099 USD**<br>*(or 3x $390)* |
+| **The Quick Start: Arrival Basics** | Nomads landing in a new city within the next 14 days who need immediate street survival skills. | • **2 Weeks** total duration<br>• **3 Private Live Sessions** (50 min each)<br>• City-specific survival phrasebook<br>• Coffee, Uber & Airbnb roleplay mastery | **$109 USD**<br>*(One-time)* |
+| **The Street Smart Bootcamp** *(Recommended)* | Remote workers staying 1–6 months who want to break out of the expat bubble and speak confidently with locals. | • **6 Weeks** total duration<br>• **6 Private Live Sessions** (50 min each)<br>• **Async WhatsApp Voice Coaching** (send voice notes throughout the week)<br>• Weekly Street Missions & Accent Correction<br>• Cultural & slang decoders for your specific hub | **$279 USD**<br>*(or 2x $147)* |
+| **The Complete Insider** | Founders, long-term expats, and executives who want ongoing practice in conversation and local humor. | • **12 Weeks** total duration<br>• **24 Private Live Sessions** (2x weekly)<br>• **Priority WhatsApp Support** for quick questions<br>• Contract & apartment negotiation coaching<br>• Curriculum built around your work and life | **$949 USD**<br>*(or 3x $337)* |
 
 ---
 
-## Dialects Supported
-We train you in the exact cadence and slang of where you are actually living:
-* 🇲🇽 **Mexico City (CDMX):** Chilango slang, *doble sentido*, polite indirectness, market negotiation.
-* 🇨🇴 **Medellín:** Paisa rhythm, *voseo paisa*, musical intonation, hospitality codes.
-* 🇦🇷 **Buenos Aires:** Porteño *voseo*, Italian-influenced rhythm, Lunfardo slang, dinner table banter.
-* 🇪🇸 **Madrid:** Castizo directness, rapid-fire *vosotros*, tapas bar speed, street colloquialisms.
+## The Spanish We Teach
+Clear, natural Latin American Spanish that leans Colombian, with notes on words that change from country to country.
 
 ---
 
@@ -48,7 +44,7 @@ We train you in the exact cadence and slang of where you are actually living:
 
 1. **Step 1: Free 20-Minute Fluency Audit**  
    We assess your speaking bottlenecks, identify filler words, and test your real-world street reflexes.
-2. **Step 2: Custom Dialect Calibration**  
+2. **Step 2: Your Plan**  
    We customize your curriculum to your destination city, work schedule, and lifestyle goals.
 3. **Step 3: Tactical Execution**  
    Private 1-on-1 sessions + weekly street missions with direct coach feedback via WhatsApp.

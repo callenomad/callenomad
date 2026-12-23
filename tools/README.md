@@ -2,9 +2,9 @@
 
 This folder contains the standalone web tool for CalleNomad at `/tools/`.
 
-## Current Verified Price Ranges (`data.json`)
+## Current Price Ranges (`data.json`)
 
-Prices are calibrated to Barranquilla as the baseline, with regional multipliers applied for other Colombian cities (1.25x for Medellín, 1.5x for Bogotá, and adjusted local ranges for Cartagena and other cities).
+These are rough guides, not verified market data, and the page says so. `status` is `LOCAL` for figures based on experience in Barranquilla and `ESTIMATE` for the rest. Prices are calibrated to Barranquilla as the baseline, with regional multipliers applied for other Colombian cities (1.25x for Medellín, 1.5x for Bogotá, and adjusted local ranges for Cartagena and other cities).
 
 | Category | Barranquilla (Base) | Medellín (1.25x) | Bogotá (1.5x) | Cartagena | Other |
 | :--- | :--- | :--- | :--- | :--- | :--- |

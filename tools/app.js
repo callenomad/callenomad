@@ -1,6 +1,6 @@
 /**
  * CalleNomad Street Tools
- * Pure vanilla JavaScript, zero dependencies, no tracking.
+ * Pure vanilla JavaScript, zero dependencies. Nothing typed here is stored or sent anywhere.
  */
 (function () {
   'use strict';
@@ -18,6 +18,8 @@
   var selectCity = document.getElementById('citySelect');
   var inputPrice = document.getElementById('priceInput');
   var containerResultA = document.getElementById('toolAResult');
+  var statusA = document.getElementById('toolAStatus');
+  var priceError = document.getElementById('priceError');
 
   // Tool B elements
   var selectSituation = document.getElementById('situationSelect');
@@ -69,20 +71,12 @@
 
   // Tabs management
   function initTabs() {
-    var initialTab = 'tab-price';
-    try {
-      var savedTab = localStorage.getItem('callenomad_tool_tab');
-      if (savedTab && document.getElementById(savedTab)) {
-        initialTab = savedTab;
-      }
-    } catch (e) {}
-
-    switchTab(initialTab, false);
+    switchTab('tab-price');
 
     tabButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var targetId = btn.getAttribute('aria-controls');
-        switchTab(targetId, true);
+        switchTab(targetId);
       });
 
       btn.addEventListener('keydown', function (e) {
@@ -103,17 +97,16 @@
         if (nextIndex !== -1) {
           e.preventDefault();
           buttonsArray[nextIndex].focus();
-          switchTab(buttonsArray[nextIndex].getAttribute('aria-controls'), true);
+          switchTab(buttonsArray[nextIndex].getAttribute('aria-controls'));
         }
       });
     });
   }
 
-  function switchTab(panelId, persist) {
+  function switchTab(panelId) {
     tabPanels.forEach(function (panel) {
       var matches = panel.id === panelId;
       panel.classList.toggle('active', matches);
-      panel.setAttribute('aria-hidden', matches ? 'false' : 'true');
     });
 
     tabButtons.forEach(function (btn) {
@@ -121,12 +114,6 @@
       btn.setAttribute('aria-selected', matches ? 'true' : 'false');
       btn.tabIndex = matches ? 0 : -1;
     });
-
-    if (persist) {
-      try {
-        localStorage.setItem('callenomad_tool_tab', panelId);
-      } catch (e) {}
-    }
   }
 
   // Clipboard utility with textarea fallback
@@ -211,6 +198,11 @@
     });
   }
 
+  function clearPriceError() {
+    priceError.textContent = '';
+    inputPrice.removeAttribute('aria-invalid');
+  }
+
   function handlePriceCheck(e) {
     e.preventDefault();
     if (!data || !data.tool_a) return;
@@ -221,10 +213,12 @@
     var price = parseInt(rawPrice, 10);
 
     if (isNaN(price) || price <= 0) {
-      alert('Please enter a valid price in Colombian Pesos (COP).');
+      priceError.textContent = 'Enter a price in Colombian pesos, such as 25000.';
+      inputPrice.setAttribute('aria-invalid', 'true');
       inputPrice.focus();
       return;
     }
+    clearPriceError();
 
     var category = data.tool_a.categories.find(function (c) {
       return c.id === catId;
@@ -277,11 +271,12 @@
 
       var phraseLabel = document.createElement('div');
       phraseLabel.className = 'message-label';
-      phraseLabel.textContent = 'Recommended Spanish response';
+      phraseLabel.textContent = 'Suggested Spanish response';
       phraseCard.appendChild(phraseLabel);
 
       var pSpanish = document.createElement('div');
       pSpanish.className = 'phrase-spanish';
+      pSpanish.lang = 'es';
       pSpanish.textContent = category.counter_phrase.spanish;
       phraseCard.appendChild(pSpanish);
 
@@ -307,6 +302,7 @@
 
       var feedbackA = document.createElement('div');
       feedbackA.className = 'copy-feedback';
+      feedbackA.setAttribute('role', 'status');
 
       copyBtn.addEventListener('click', function () {
         copyText(category.counter_phrase.spanish, feedbackA);
@@ -341,13 +337,16 @@
     var shareBtn = document.createElement('button');
     shareBtn.type = 'button';
     shareBtn.className = 'btn btn-primary btn-full';
-    shareBtn.textContent = 'Send this tool to a friend';
+    shareBtn.textContent = 'Share this tool';
     shareBtn.addEventListener('click', triggerShare);
 
     shareBlock.appendChild(shareBtn);
     box.appendChild(shareBlock);
 
     containerResultA.appendChild(box);
+    // Cleared first so that the same result twice in a row is still announced
+    statusA.textContent = '';
+    setTimeout(function () { statusA.textContent = 'Result: ' + verdictText; }, 50);
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -537,6 +536,7 @@
     // Set up form submission for Tool A
     if (formToolA) {
       formToolA.addEventListener('submit', handlePriceCheck);
+      inputPrice.addEventListener('input', clearPriceError);
     }
 
     // Tool B events
@@ -569,6 +569,7 @@
       .catch(function (err) {
         var errorMsg = document.createElement('div');
         errorMsg.className = 'verdict-banner verdict-missing';
+        errorMsg.setAttribute('role', 'alert');
         errorMsg.textContent = 'Could not load price and template data. Please reload the page.';
         var main = document.querySelector('main');
         if (main) main.insertBefore(errorMsg, main.firstChild);

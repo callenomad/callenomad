@@ -21,10 +21,8 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Shared styles: self-hosted fonts, focus ring, skip link, legal footer -->
+  <link rel="stylesheet" href="/assets/site.css">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -89,10 +87,11 @@
 
   --text-main: #1E2229;
   --text-secondary: #4A4F58;
-  --text-muted: #717885;
+  --text-muted: #5F6570;
 
   --brand-coral: #D94E36;
-  --brand-coral-hover: #C23F28;
+  --brand-coral-strong: #B83A24; /* text and buttons: passes WCAG AA contrast */
+  --brand-coral-hover: #9E2F1B;
   --brand-coral-light: rgba(217, 78, 54, 0.08);
   --brand-green: #1E6F5C;
   --brand-green-subtle: rgba(30, 111, 92, 0.12);
@@ -171,12 +170,20 @@ a {
   color: var(--text-secondary);
 }
 
+/* On phones the Vault and audit links are in the bar at the bottom, so the header fits */
+@media (max-width: 639px) {
+  .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
+  .header-nav-links a { white-space: nowrap; }
+  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links .header-cta-btn { display: none; }
+}
+
 .header-nav-links a:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
 }
 
 .header-cta-btn {
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF !important;
   font-size: 0.85rem;
   font-weight: 600;
@@ -207,7 +214,7 @@ a {
 }
 
 .breadcrumbs-bar a:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   text-decoration: underline;
 }
 
@@ -308,6 +315,15 @@ a {
   vertical-align: top;
 }
 
+.comparison-table tbody th {
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.comparison-table tr:last-child th,
 .comparison-table tr:last-child td {
   border-bottom: none;
 }
@@ -427,7 +443,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF;
   font-weight: 700;
   font-size: 0.95rem;
@@ -460,7 +476,7 @@ a {
 .quiz-badge {
   display: inline-block;
   background: var(--brand-coral-light);
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -570,7 +586,7 @@ a {
   font-family: var(--font-heading);
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   margin-bottom: 0.5rem;
 }
 
@@ -670,7 +686,7 @@ a {
 }
 
 .faq-question:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
 }
 
 .faq-toggle-icon {
@@ -718,7 +734,7 @@ a {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   margin-bottom: 0.35rem;
 }
 
@@ -765,7 +781,7 @@ a {
 }
 
 .footer-nav a:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
 }
 
 /* Mobile Sticky Bottom Bar */
@@ -792,7 +808,7 @@ a {
 }
 
 .sticky-btn-primary {
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF !important;
   font-size: 0.8rem;
   font-weight: 700;
@@ -834,23 +850,23 @@ a {
   }
 }
   </style>
-  <!-- Cloudflare Web Analytics + source capture (CalleNomad) -->
-  <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v){sessionStorage.setItem('cn_src',v.slice(0,40));}else if(!sessionStorage.getItem('cn_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('cn_src','ref:'+new URL(document.referrer).hostname);}}catch(e){}</script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89dcce674b964164918bc4d4f2c774d1"}'></script>
+  <!-- Cloudflare Web Analytics, with the visitor's opt-out respected -->
+  <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Navigation Header -->
   <header class="guide-header">
     <div class="guide-header-container">
-      <a href="/" class="logo-group" aria-label="CalleNomad Home">
+      <a href="/" class="logo-group" aria-label="CalleNomad home">
         <svg viewBox="0 0 100 100" width="30" height="30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M 69 33 A 29 29 0 1 0 69 71" fill="none" stroke="var(--text-main)" stroke-width="4.5" /><line x1="30" y1="70" x2="43.5" y2="56.5" stroke="var(--text-main)" stroke-width="3.5" /><circle cx="48" cy="52" r="5.5" fill="var(--bg-page)" stroke="var(--text-main)" stroke-width="2.5" /><circle cx="48" cy="52" r="2.2" fill="var(--brand-coral)" /><line x1="52.5" y1="47.5" x2="71" y2="29" stroke="var(--brand-coral)" stroke-width="3.5" /><polygon points="80,20 64,25.5 74.5,36" fill="var(--brand-coral)" stroke="none" /></svg>
         <span>Calle<span class="logo-accent">Nomad</span></span>
       </a>
-      <nav class="header-nav-links">
+      <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/survival/">Survival Guides</a>
         <a href="/#phrasebook">Audio Vault ($19)</a>
-        <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Free Fluency Audit</a>
+        <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
   </header>
@@ -858,55 +874,55 @@ a {
   <!-- Breadcrumbs -->
   <nav class="breadcrumbs-bar" aria-label="Breadcrumb">
     <a href="/">Home</a>
-    <span class="breadcrumbs-separator">/</span>
+    <span class="breadcrumbs-separator" aria-hidden="true">/</span>
     <a href="/survival/">Survival Guides</a>
-    <span class="breadcrumbs-separator">/</span>
-    <span>How to Order Coffee in Colombia: Tinto vs Specialty Cafes</span>
+    <span class="breadcrumbs-separator" aria-hidden="true">/</span>
+    <span aria-current="page">How to Order Coffee in Colombia: Tinto vs Specialty Cafes</span>
   </nav>
 
   <!-- Article Body -->
-  <main class="article-container">
+  <main id="main" tabindex="-1" class="article-container">
     <div class="article-meta-badge">Medellín / Bogotá / Coffee Triangle • 5 min read</div>
     <h1 class="article-h1">How to Order Coffee in Colombia: Street Tinto to Third-Wave Roasters</h1>
-    <div class="article-intro-hook">Colombia produces world-class Arabica coffee, but walking into a local neighborhood panadería versus a third-wave cafe in Laureles or Chapinero requires totally different vocabulary. Ordering a &quot;café grande&quot; will get you confused stares. Here is the exact vocabulary to get the perfect cup every single time.</div>
+    <div class="article-intro-hook">Colombia produces world-class Arabica coffee, but walking into a local neighborhood panadería versus a third-wave cafe in Laureles or Chapinero requires totally different vocabulary. Ordering a &quot;café grande&quot; will get you confused stares. Here is the exact vocabulary to get the cup you want.</div>
 
     <!-- Section 1: Comparison Table -->
     <section>
-      <h2 class="section-title"><span>🗣️</span> Textbook vs. Street Spanish</h2>
-      <p class="section-lead">Here is what standard apps teach you versus what locals actually say and respect on the street:</p>
-      <div class="comparison-table-wrapper">
+      <h2 class="section-title"><span aria-hidden="true">🗣️</span> Textbook vs. Street Spanish</h2>
+      <p class="section-lead">What a textbook might give you, and what you're more likely to hear in Colombia:</p>
+      <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">
   <table class="comparison-table">
     <thead>
       <tr>
-        <th style="width: 25%;">Situation / Intent</th>
-        <th style="width: 25%;">Textbook Spanish ❌</th>
-        <th style="width: 25%;">Calle Spanish ✅</th>
-        <th style="width: 25%;">Cultural Nuance</th>
+        <th scope="col" style="width: 25%;">Situation / Intent</th>
+        <th scope="col" style="width: 25%;">Textbook Spanish</th>
+        <th scope="col" style="width: 25%;">Calle Spanish</th>
+        <th scope="col" style="width: 25%;">Cultural Nuance</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Ordering a black street drip coffee</strong></td>
-        <td class="table-textbook">Un café negro, por favor.</td>
-        <td class="table-calle">Me regala un tintico campesino, porfa.</td>
+        <th scope="row">Ordering a black street drip coffee</th>
+        <td class="table-textbook" lang="es">Un café negro, por favor.</td>
+        <td class="table-calle" lang="es">Me regala un tintico campesino, porfa.</td>
         <td class="table-nuance">&quot;Regalar&quot; (literally to gift) is Colombia&#x27;s most beloved polite request formula. A &quot;tintico campesino&quot; is sweetened with panela (cane sugar).</td>
       </tr>
       <tr>
-        <td><strong>Ordering coffee with milk</strong></td>
-        <td class="table-textbook">Un café con leche.</td>
-        <td class="table-calle">Un perico (en Bogotá) o un pintado (en Medellín).</td>
+        <th scope="row">Ordering coffee with milk</th>
+        <td class="table-textbook" lang="es">Un café con leche.</td>
+        <td class="table-calle" lang="es">Un perico (en Bogotá) o un pintado (en Medellín).</td>
         <td class="table-nuance">Regional terminology: Bogotá uses &quot;perico&quot; for small milk coffee (watch out: elsewhere perico means scrambled eggs or slang for cocaine!), while Medellín says &quot;pintado&quot;.</td>
       </tr>
       <tr>
-        <td><strong>Asking for no sugar in your coffee</strong></td>
-        <td class="table-textbook">Sin azúcar, por favor.</td>
-        <td class="table-calle">Sin dulce, amargo porfa.</td>
+        <th scope="row">Asking for no sugar in your coffee</th>
+        <td class="table-textbook" lang="es">Sin azúcar, por favor.</td>
+        <td class="table-calle" lang="es">Sin dulce, amargo porfa.</td>
         <td class="table-nuance">Street coffee is default-sweetened; specifying &quot;sin dulce&quot; ensures you get unsweetened black coffee.</td>
       </tr>
       <tr>
-        <td><strong>Agreeing enthusiastically to a coffee invite</strong></td>
-        <td class="table-textbook">Sí, me gustaría ir.</td>
-        <td class="table-calle">¡De una! Vamos ya mismo.</td>
+        <th scope="row">Agreeing enthusiastically to a coffee invite</th>
+        <td class="table-textbook" lang="es">Sí, me gustaría ir.</td>
+        <td class="table-calle" lang="es">¡De una! Vamos ya mismo.</td>
         <td class="table-nuance">&quot;De una&quot; is the ultimate spontaneous affirmation in Colombian culture.</td>
       </tr>
     </tbody>
@@ -916,17 +932,17 @@ a {
 
     <!-- Section 2: Audio Tasters -->
     <section>
-      <h2 class="section-title"><span>🎧</span> Native Audio Pronunciation & Nuance</h2>
-      <p class="section-lead">Listen to native Colombian speakers delivering these exact street phrases at conversational speed:</p>
+      <h2 class="section-title"><span aria-hidden="true">🎧</span> Hear the Pronunciation</h2>
+      <p class="section-lead">Listen to these phrases at conversational speed. The clips use a computer-generated voice for now.</p>
       <div class="audio-grid">
   <div class="audio-card">
     <div class="audio-card-header">
-      <div class="audio-phrase">Ahorita</div>
+      <div class="audio-phrase" lang="es">Ahorita</div>
       <div class="audio-translation">In a little bit / Right now / Later (flexible time)</div>
       <div class="audio-breakdown">The notoriously ambiguous Latin American time frame: can mean in 5 minutes or never.</div>
     </div>
     <div class="audio-player-wrapper">
-      <audio controls preload="none">
+      <audio controls preload="none" aria-label="Pronunciation of Ahorita">
         <source src="/audios/Ahorita.m4a" type="audio/mp4">
         Your browser does not support audio playback.
       </audio>
@@ -934,12 +950,12 @@ a {
   </div>
   <div class="audio-card">
     <div class="audio-card-header">
-      <div class="audio-phrase">De una</div>
+      <div class="audio-phrase" lang="es">De una</div>
       <div class="audio-translation">Right away / Absolutely / Let&#x27;s do it</div>
       <div class="audio-breakdown">The most energetic and decisive Colombian response when agreeing to plans.</div>
     </div>
     <div class="audio-player-wrapper">
-      <audio controls preload="none">
+      <audio controls preload="none" aria-label="Pronunciation of De una">
         <source src="/audios/De%20una.m4a" type="audio/mp4">
         Your browser does not support audio playback.
       </audio>
@@ -951,57 +967,57 @@ a {
     <!-- Vault Mid-Article CTA Banner -->
     <div class="vault-promo-box">
       <div class="vault-promo-text">
-        <h3>Master All 30 Colombian Street Audio Clips</h3>
-        <p>Unlock the full Anti-Gringo Tax Audio & Script Vault. Includes native pronunciation, real-life WhatsApp scripts, and our landlord negotiation checklist.</p>
+        <h3>Get All 30 Audio Clips</h3>
+        <p>The Anti-Gringo Tax Audio & Script Vault has 30 audio clips (computer-generated voice for now) and 5 WhatsApp scripts in a Notion template. <a href="/refunds/" style="color: #FFFFFF; text-decoration: underline;">14-day refund</a>.</p>
       </div>
       <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="vault-promo-cta">
-        Get Vault Access ($19)
+        Buy the Vault ($19)
       </a>
     </div>
 
     <!-- Section 3: Interactive Mini-Quiz -->
     <section>
-      <h2 class="section-title"><span>⚡</span> Test Your Street Smarts</h2>
-      <p class="section-lead">Can you handle these real-world Colombian scenarios? Take the 3-question challenge:</p>
+      <h2 class="section-title"><span aria-hidden="true">⚡</span> Test Your Street Smarts</h2>
+      <p class="section-lead">Three quick questions about everyday situations in Colombia:</p>
       <div class="quiz-widget-card">
   <div class="quiz-header">
     <span class="quiz-badge">Interactive Challenge</span>
-    <h3>Street Fluency Quick Test</h3>
-    <p>Select the response that demonstrates native cultural fluency:</p>
+    <h3>Quick Test</h3>
+    <p>Pick the answer that fits best:</p>
   </div>
   <div class="quiz-question-block" data-qindex="0">
     <div class="quiz-question-title"><strong>Question 1:</strong> How do you ask for a small black coffee at a street cart in Medellín?</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 0); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = '¡Perfecto! Warm, natural, and instantly understood by every street vendor.';">¿Me regala un tintico, porfa?</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 0); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Too formal and Americanized for street vendors.';">Quiero un café americano en vaso de papel.</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 0); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Sounds like a bad movie translation.';">Dame una taza de cafeína.</button>
+    <div class="quiz-options" role="group" aria-label="Answers to question 1">
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, '¡Perfecto! Warm, natural, and instantly understood by every street vendor.')">¿Me regala un tintico, porfa?</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Too formal and Americanized for street vendors.')">Quiero un café americano en vaso de papel.</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Sounds like a bad movie translation.')">Dame una taza de cafeína.</button>
     </div>
-    <div class="quiz-feedback"></div>
+    <div class="quiz-feedback" role="status"></div>
   </div>
   <div class="quiz-question-block" data-qindex="1">
     <div class="quiz-question-title"><strong>Question 2:</strong> In a traditional bakery in Bogotá, what does &quot;un perico&quot; mean when ordering drinks?</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 1); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Correct! In Bogotá, un perico is coffee with milk.';">A small coffee with a splash of hot milk</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 1); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Incorrect — traditional bakeries don\'t do flavored syrups.';">An iced latte with caramel</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 1); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Literal Spanish meaning, but not the culinary term!';">A parrot brought to your table</button>
+    <div class="quiz-options" role="group" aria-label="Answers to question 2">
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 'Correct! In Bogotá, un perico is coffee with milk.')">A small coffee with a splash of hot milk</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Incorrect — traditional bakeries don\&#x27;t do flavored syrups.')">An iced latte with caramel</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Literal Spanish meaning, but not the culinary term!')">A parrot brought to your table</button>
     </div>
-    <div class="quiz-feedback"></div>
+    <div class="quiz-feedback" role="status"></div>
   </div>
   <div class="quiz-question-block" data-qindex="2">
     <div class="quiz-question-title"><strong>Question 3:</strong> What does &quot;¿Me regala...?&quot; literally mean vs. how it is actually used?</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 2); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Spot on! You still pay full price; it\'s just maximum Colombian courtesy.';">Literally &quot;gift me&quot;, but culturally means a polite &quot;could I please have...&quot;</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 2); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'Not at all! It is standard commercial politeness.';">You are asking for free food and charity</button>
-      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 2); this.closest('.quiz-question-block').querySelector('.quiz-feedback').innerHTML = 'The exact opposite — it\'s considered very respectful.';">It is an insult to the shopkeeper</button>
+    <div class="quiz-options" role="group" aria-label="Answers to question 3">
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, true, 'Spot on! You still pay full price; it\&#x27;s just maximum Colombian courtesy.')">Literally &quot;gift me&quot;, but culturally means a polite &quot;could I please have...&quot;</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'Not at all! It is standard commercial politeness.')">You are asking for free food and charity</button>
+      <button type="button" class="quiz-option-btn" onclick="selectQuizOption(this, false, 'The exact opposite — it\&#x27;s considered very respectful.')">It is an insult to the shopkeeper</button>
     </div>
-    <div class="quiz-feedback"></div>
+    <div class="quiz-feedback" role="status"></div>
   </div>
-  <div id="quizResultSummary" class="quiz-result-summary">
+  <div id="quizResultSummary" class="quiz-result-summary" role="status">
     <div id="quizScoreText" class="quiz-score-badge"></div>
-    <p style="margin-bottom: 1.25rem; font-size: 0.95rem; color: var(--text-secondary);">Ready to stop translating in your head and speak with effortless Colombian confidence?</p>
+    <p style="margin-bottom: 1.25rem; font-size: 0.95rem; color: var(--text-secondary);">Want more practice?</p>
     <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-      <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="vault-promo-cta" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">🎧 Get 30 Audio Vault Clips ($19)</a>
-      <a href="https://cal.com/callenomad/20min" class="header-cta-btn" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">⚡ Book Free 20-Min Audit</a>
+      <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="vault-promo-cta" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">Buy the Audio Vault ($19)</a>
+      <a href="https://cal.com/callenomad/20min" class="header-cta-btn" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">Book Free 20-Min Audit</a>
     </div>
   </div>
 </div>
@@ -1009,36 +1025,36 @@ a {
 
     <!-- Section 4: WhatsApp Scripts -->
     <section>
-      <h2 class="section-title"><span>📱</span> Ready-to-Send WhatsApp Scripts</h2>
-      <p class="section-lead">Copy, paste, and customize these battle-tested messages directly in WhatsApp:</p>
+      <h2 class="section-title"><span aria-hidden="true">📱</span> Ready-to-Send WhatsApp Scripts</h2>
+      <p class="section-lead">Copy these messages, change the details, and send them on WhatsApp:</p>
       <div class="whatsapp-scripts-container">
   <div class="whatsapp-card">
-    <div class="whatsapp-card-title">Meeting a Colleague for Work &amp; Coffee</div>
-    <div class="whatsapp-speech-bubble">¡Buenas! ¿Te queda bien si nos vemos en Pergamino de Vía Primavera a las 3:00 PM para tomarnos un café y adelantar lo del proyecto? Avísame si te sirve.</div>
+    <h3 class="whatsapp-card-title">Meeting a Colleague for Work &amp; Coffee</h3>
+    <div class="whatsapp-speech-bubble" lang="es">¡Buenas! ¿Te queda bien si nos vemos en Pergamino de Vía Primavera a las 3:00 PM para tomarnos un café y adelantar lo del proyecto? Avísame si te sirve.</div>
     <div class="whatsapp-english">Translation: &ldquo;Hey! Does it work for you if we meet at Pergamino on Vía Primavera at 3:00 PM for coffee and catch up on the project? Let me know if that works.&rdquo;</div>
-    <button type="button" class="copy-btn" onclick="copyScript(this, '¡Buenas! ¿Te queda bien si nos vemos en Pergamino de Vía Primavera a las 3:00 PM para tomarnos un café y adelantar lo del proyecto? Avísame si te sirve.')"><span>📋</span> Copy Script</button>
+    <button type="button" class="copy-btn" onclick="copyScript(this, '¡Buenas! ¿Te queda bien si nos vemos en Pergamino de Vía Primavera a las 3:00 PM para tomarnos un café y adelantar lo del proyecto? Avísame si te sirve.')"><span aria-hidden="true">📋</span> Copy Script<span class="visually-hidden">: Meeting a Colleague for Work &amp; Coffee</span></button>
   </div>
 </div>
     </section>
 
     <!-- Section 5: FAQs -->
     <section class="faq-section">
-      <h2 class="section-title"><span>❓</span> Frequently Asked Questions</h2>
+      <h2 class="section-title"><span aria-hidden="true">❓</span> Frequently Asked Questions</h2>
       <div class="faq-list">
   <div class="faq-item">
-    <button type="button" class="faq-question" onclick="var ans = this.nextElementSibling; var isHidden = ans.style.display === 'none'; ans.style.display = isHidden ? 'block' : 'none'; this.querySelector('.faq-toggle-icon').textContent = isHidden ? '−' : '+';"><span>Why is traditional street tinto often very sweet?</span><span class="faq-toggle-icon">+</span></button>
-    <div class="faq-answer" style="display: none;">Historically, top-grade Colombian beans were exported, leaving lower grade &quot;pasilla&quot; for domestic consumption, which was heavily roasted and sweetened with panela to balance bitterness. Today, specialty cafes serve unadulterated high-altitude beans.</div>
+    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-1" onclick="toggleFaq(this)"><span>Why is traditional street tinto often very sweet?</span><span class="faq-toggle-icon" aria-hidden="true">+</span></button>
+    <div class="faq-answer" id="faq-answer-1" hidden>Historically, top-grade Colombian beans were exported, leaving lower grade &quot;pasilla&quot; for domestic consumption, which was heavily roasted and sweetened with panela to balance bitterness. Today, specialty cafes serve unadulterated high-altitude beans.</div>
   </div>
   <div class="faq-item">
-    <button type="button" class="faq-question" onclick="var ans = this.nextElementSibling; var isHidden = ans.style.display === 'none'; ans.style.display = isHidden ? 'block' : 'none'; this.querySelector('.faq-toggle-icon').textContent = isHidden ? '−' : '+';"><span>Is tipping required in Colombian coffee shops?</span><span class="faq-toggle-icon">+</span></button>
-    <div class="faq-answer" style="display: none;">At street carts and basic bakeries, tipping is not expected (you can leave small loose coins). In specialty cafes and seated restaurants, you will be asked &quot;¿Desea incluir el servicio?&quot; (standard 10%).</div>
+    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" onclick="toggleFaq(this)"><span>Is tipping required in Colombian coffee shops?</span><span class="faq-toggle-icon" aria-hidden="true">+</span></button>
+    <div class="faq-answer" id="faq-answer-2" hidden>At street carts and basic bakeries, tipping is not expected (you can leave small loose coins). In specialty cafes and seated restaurants, you will be asked &quot;¿Desea incluir el servicio?&quot; (standard 10%).</div>
   </div>
 </div>
     </section>
 
     <!-- Section 6: Related Guides -->
     <section>
-      <h2 class="section-title"><span>📚</span> More Colombian Street Playbooks</h2>
+      <h2 class="section-title"><span aria-hidden="true">📚</span> More Colombian Street Playbooks</h2>
       <div class="related-guides-grid">
   <a href="/survival/negotiate-rent-medellin-spanish/" class="related-guide-card">
     <div class="related-guide-city">Medellín</div>
@@ -1067,26 +1083,38 @@ a {
         <p><strong>CalleNomad</strong> • Practical Colombian Spanish for Digital Nomads & Remote Workers.</p>
         <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">© 2026 CalleNomad. All rights reserved.</p>
       </div>
-      <nav class="footer-nav">
+      <nav class="footer-nav" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/survival/">All Playbooks</a>
         <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203">Audio Vault ($19)</a>
-        <a href="https://cal.com/callenomad/20min">Book Audit</a>
+        <a href="https://cal.com/callenomad/20min">Book Free Audit</a>
+      </nav>
+    </div>
+    <div class="site-legal">
+      <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+      <nav aria-label="Policies">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/cookies/">Cookie policy</a>
+        <a href="/terms/">Terms and conditions</a>
+        <a href="/refunds/">Refund policy</a>
+        <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
       </nav>
     </div>
   </footer>
 
   <!-- Mobile Sticky Dual-CTA Bar -->
-  <aside class="mobile-sticky-bar" aria-label="Quick Actions">
+  <aside class="mobile-sticky-bar" aria-label="Quick links">
     <div class="sticky-bar-container">
       <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="sticky-btn-primary">
-        <span>🎧</span> All 30 Clips ($19)
+        <span>🎧</span> Buy 30 Clips ($19)
       </a>
       <a href="https://cal.com/callenomad/20min" class="sticky-btn-secondary">
-        <span>⚡</span> Free Audit
+        <span>⚡</span> Book Free Audit
       </a>
     </div>
   </aside>
+
+  <div id="copyStatus" class="visually-hidden" role="status"></div>
 
   <!-- Interactive JavaScript: Clipboard Copy & Mini-Quiz -->
   <script>
@@ -1094,11 +1122,13 @@ a {
     function copyScript(btn, scriptText) {
       function showSuccess() {
         var origText = btn.innerHTML;
-        btn.innerHTML = '<span>✓</span> Copied!';
+        btn.innerHTML = '<span aria-hidden="true">✓</span> Copied!';
+        document.getElementById('copyStatus').textContent = 'Message copied';
         btn.classList.add('copied');
         setTimeout(function() {
           btn.innerHTML = origText;
           btn.classList.remove('copied');
+          document.getElementById('copyStatus').textContent = '';
         }, 2200);
       }
 
@@ -1124,9 +1154,18 @@ a {
         document.execCommand('copy');
         callback();
       } catch (err) {
-        alert('Could not copy automatically. Please select the text manually.');
+        document.getElementById('copyStatus').textContent = 'Could not copy. Please select the text and copy it.';
       }
       document.body.removeChild(textArea);
+    }
+
+    // FAQ: show or hide an answer
+    function toggleFaq(btn) {
+      var answer = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      answer.hidden = !open;
+      btn.querySelector('.faq-toggle-icon').textContent = open ? '−' : '+';
     }
 
     // Mini-Quiz Interactivity
@@ -1136,7 +1175,7 @@ a {
       correctCount: 0
     };
 
-    function selectQuizOption(btn, isCorrect, qIndex) {
+    function selectQuizOption(btn, isCorrect, message) {
       var questionBlock = btn.closest('.quiz-question-block');
       var allButtons = questionBlock.querySelectorAll('.quiz-option-btn');
       var feedback = questionBlock.querySelector('.quiz-feedback');
@@ -1145,9 +1184,12 @@ a {
       if (questionBlock.dataset.answered === 'true') return;
       questionBlock.dataset.answered = 'true';
 
+      // aria-disabled rather than disabled, so keyboard focus stays on the chosen answer
       allButtons.forEach(function(b) {
-        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
       });
+
+      feedback.textContent = (isCorrect ? '✓ ' : '✗ ') + message;
 
       if (isCorrect) {
         btn.classList.add('selected-correct');

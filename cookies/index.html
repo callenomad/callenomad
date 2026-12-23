@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie policy | CalleNomad</title>
+  <meta name="description" content="CalleNomad sets no cookies. See how we count visits and how to turn that off.">
+  <link rel="canonical" href="https://callenomad.com/cookies/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body class="policy-body">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="policy-header">
+    <div>
+      <a href="/">
+        <img src="/logo-mark.svg" alt="" width="32" height="32">
+        <span>CalleNomad</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="policy" tabindex="-1">
+    <h1>Cookie policy</h1>
+    <p class="updated">Last updated: 22 December 2026</p>
+    <div class="summary">
+      <p><strong>In short:</strong> this site sets no cookies, shows no ads and does not follow you around the web. That's why you don't see a cookie banner.</p>
+    </div>
+
+    <h2>How we count visits</h2>
+    <p>We use Cloudflare Web Analytics to see how many people visit each page, which site they came from, and how fast pages load. It sets no cookies, stores nothing on your device and does not build a profile of you. We use the results only to improve this site.</p>
+    <p>We don't count your visit if your browser sends a "Do Not Track" or "Global Privacy Control" signal. You can also turn counting off here:</p>
+    <p><button type="button" id="analyticsToggle" hidden>Turn off visit counting</button></p>
+    <p id="analyticsStatus" role="status">To turn off visit counting, switch on JavaScript or use your browser's privacy settings.</p>
+
+    <h2>What we store on your device</h2>
+    <p>Only one thing, and only if you press the button above: a note in your browser named <code>cn_analytics_off</code> that remembers your choice. It contains no personal details. It stays until you turn counting back on or clear your browser data. The choice applies to this browser on this device.</p>
+
+    <h2>Links to other sites</h2>
+    <p>Our pages contain no embedded videos, maps, social media buttons or ads from other companies. When you follow a link to Cal.com, Stripe, WhatsApp, Instagram, Zoom or Notion, you leave this site, and that service may set its own cookies under its own policy.</p>
+
+    <h2>Changes and questions</h2>
+    <p>If we ever want to use cookies that need your permission, we'll ask you first. Questions? Email <a href="mailto:info@callenomad.com">info@callenomad.com</a>. See also our <a href="/privacy/">privacy policy</a>.</p>
+  </main>
+
+  <footer class="site-legal">
+    <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+    <nav aria-label="Policies">
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/cookies/">Cookie policy</a>
+      <a href="/terms/">Terms and conditions</a>
+      <a href="/refunds/">Refund policy</a>
+      <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.getElementById('analyticsToggle');
+      var status = document.getElementById('analyticsStatus');
+      var analytics = window.cnAnalytics;
+      if (!analytics) {
+        status.textContent = 'Visit counting is not running in this browser.';
+        return;
+      }
+
+      function show() {
+        var off = analytics.optedOut();
+        if (analytics.browserSignal()) {
+          button.hidden = true;
+          status.textContent = 'Visit counting is off, because your browser asks sites not to track you.';
+          return;
+        }
+        button.hidden = false;
+        button.textContent = off ? 'Turn on visit counting' : 'Turn off visit counting';
+        status.textContent = off ? 'Visit counting is off in this browser.' : 'Visit counting is on in this browser.';
+      }
+
+      button.addEventListener('click', function () {
+        if (analytics.setOptOut(!analytics.optedOut())) {
+          show();
+        } else {
+          status.textContent = 'Your browser did not let us save your choice. Use its privacy settings to block visit counting instead.';
+        }
+      });
+
+      show();
+    });
+  </script>
+</body>
+</html>

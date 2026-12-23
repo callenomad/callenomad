@@ -4,27 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Street Spanish Survival Playbooks for Colombia | CalleNomad</title>
-  <meta name="description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Master apartment negotiations, taxis, dating slang, and cafe orders.">
+  <meta name="description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Practice apartment negotiations, taxis, dating slang, and cafe orders.">
   <link rel="canonical" href="https://callenomad.com/survival/">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://callenomad.com/survival/">
   <meta property="og:title" content="Street Spanish Survival Playbooks for Colombia | CalleNomad">
-  <meta property="og:description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Master apartment negotiations, taxis, dating slang, and cafe orders.">
+  <meta property="og:description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Practice apartment negotiations, taxis, dating slang, and cafe orders.">
   <meta property="og:image" content="https://callenomad.com/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Street Spanish Survival Playbooks for Colombia | CalleNomad">
-  <meta name="twitter:description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Master apartment negotiations, taxis, dating slang, and cafe orders.">
+  <meta name="twitter:description" content="Browse real-world Colombian Spanish playbooks for remote workers and digital nomads. Practice apartment negotiations, taxis, dating slang, and cafe orders.">
   <meta name="twitter:image" content="https://callenomad.com/og-image.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Shared styles: self-hosted fonts, focus ring, skip link, legal footer -->
+  <link rel="stylesheet" href="/assets/site.css">
 
   <script type="application/ld+json">
   {
@@ -54,10 +52,11 @@
 
   --text-main: #1E2229;
   --text-secondary: #4A4F58;
-  --text-muted: #717885;
+  --text-muted: #5F6570;
 
   --brand-coral: #D94E36;
-  --brand-coral-hover: #C23F28;
+  --brand-coral-strong: #B83A24; /* text and buttons: passes WCAG AA contrast */
+  --brand-coral-hover: #9E2F1B;
   --brand-coral-light: rgba(217, 78, 54, 0.08);
   --brand-green: #1E6F5C;
 
@@ -134,12 +133,21 @@ a {
   color: var(--text-secondary);
 }
 
+/* On phones the logo links home and the Vault is on the page, so the header fits */
+@media (max-width: 639px) {
+  .header-nav-links { gap: 0.75rem; font-size: 0.85rem; }
+  .header-nav-links .header-cta-btn { padding: 0.5rem 0.75rem; }
+  .header-nav-links a { white-space: nowrap; }
+  .header-nav-links a[href="/#phrasebook"],
+  .header-nav-links a[href="/"] { display: none; }
+}
+
 .header-nav-links a:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
 }
 
 .header-cta-btn {
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF !important;
   font-size: 0.85rem;
   font-weight: 600;
@@ -171,7 +179,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   background: var(--brand-coral-light);
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   font-size: 0.8rem;
   font-weight: 700;
   padding: 0.35rem 0.9rem;
@@ -238,7 +246,7 @@ a {
 .playbook-card-badge {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.75rem;
@@ -273,7 +281,7 @@ a {
 
 .playbook-read-link {
   font-weight: 700;
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -320,7 +328,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand-coral);
+  background: var(--brand-coral-strong);
   color: #FFFFFF;
   font-weight: 700;
   font-size: 1.05rem;
@@ -370,36 +378,36 @@ a {
 }
 
 .footer-nav a:hover {
-  color: var(--brand-coral);
+  color: var(--brand-coral-strong);
 }
   </style>
-  <!-- Cloudflare Web Analytics + source capture (CalleNomad) -->
-  <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v){sessionStorage.setItem('cn_src',v.slice(0,40));}else if(!sessionStorage.getItem('cn_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('cn_src','ref:'+new URL(document.referrer).hostname);}}catch(e){}</script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89dcce674b964164918bc4d4f2c774d1"}'></script>
+  <!-- Cloudflare Web Analytics, with the visitor's opt-out respected -->
+  <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Navigation Header -->
   <header class="hub-header">
     <div class="hub-header-container">
-      <a href="/" class="logo-group" aria-label="CalleNomad Home">
+      <a href="/" class="logo-group" aria-label="CalleNomad home">
         <svg viewBox="0 0 100 100" width="30" height="30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M 69 33 A 29 29 0 1 0 69 71" fill="none" stroke="var(--text-main)" stroke-width="4.5" /><line x1="30" y1="70" x2="43.5" y2="56.5" stroke="var(--text-main)" stroke-width="3.5" /><circle cx="48" cy="52" r="5.5" fill="var(--bg-page)" stroke="var(--text-main)" stroke-width="2.5" /><circle cx="48" cy="52" r="2.2" fill="var(--brand-coral)" /><line x1="52.5" y1="47.5" x2="71" y2="29" stroke="var(--brand-coral)" stroke-width="3.5" /><polygon points="80,20 64,25.5 74.5,36" fill="var(--brand-coral)" stroke="none" /></svg>
         <span>Calle<span class="logo-accent">Nomad</span></span>
       </a>
-      <nav class="header-nav-links">
+      <nav class="header-nav-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/#phrasebook">Audio Vault ($19)</a>
-        <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Free Fluency Audit</a>
+        <a href="https://cal.com/callenomad/20min" class="header-cta-btn">Book Free Audit</a>
       </nav>
     </div>
   </header>
 
   <!-- Main Hub -->
-  <main class="hub-container">
+  <main id="main" tabindex="-1" class="hub-container">
     <div class="hub-hero">
-      <div class="hub-badge">🇨🇴 Field Guides for Expats & Nomads</div>
+      <div class="hub-badge"><span aria-hidden="true">🇨🇴</span> Field Guides for Expats & Nomads</div>
       <h1>Street Spanish Survival Playbooks for Colombia</h1>
-      <p>Bypass textbook Spanish that gets you overcharged and ignored. Learn the exact words, pronunciation nuances, and WhatsApp scripts locals use every day.</p>
+      <p>Go beyond textbook Spanish. Learn useful words, pronunciation, and WhatsApp scripts for everyday life in Colombia.</p>
     </div>
 
     <!-- Guides Grid -->
@@ -411,10 +419,10 @@ a {
     <div class="hub-vault-banner">
       <div class="hub-vault-content">
         <h2>The Anti-Gringo Tax Audio & Script Vault</h2>
-        <p>Get instant access to all 30 native Colombian audio recordings, full WhatsApp landlord & taxi scripts, and our street cheat sheet for just $19 USD.</p>
+        <p>30 audio clips (computer-generated voice for now) and 5 WhatsApp scripts for landlords, taxis, and dates, in a Notion template. $19 USD, with a <a href="/refunds/" style="color: inherit; text-decoration: underline;">14-day refund</a>.</p>
       </div>
       <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="hub-vault-cta">
-        Unlock Vault ($19)
+        Buy the Vault ($19)
       </a>
     </div>
   </main>
@@ -426,11 +434,21 @@ a {
         <p><strong>CalleNomad</strong> • Practical Colombian Spanish for Digital Nomads & Remote Workers.</p>
         <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem;">© 2026 CalleNomad. All rights reserved.</p>
       </div>
-      <nav class="footer-nav">
+      <nav class="footer-nav" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/survival/">All Playbooks</a>
         <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203">Audio Vault ($19)</a>
-        <a href="https://cal.com/callenomad/20min">Book Audit</a>
+        <a href="https://cal.com/callenomad/20min">Book Free Audit</a>
+      </nav>
+    </div>
+    <div class="site-legal">
+      <p>CalleNomad is run by Ben Chiverton-Hunt. Contact: <a href="mailto:info@callenomad.com">info@callenomad.com</a></p>
+      <nav aria-label="Policies">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/cookies/">Cookie policy</a>
+        <a href="/terms/">Terms and conditions</a>
+        <a href="/refunds/">Refund policy</a>
+        <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Colombian consumer authority (SIC)</a>
       </nav>
     </div>
   </footer>

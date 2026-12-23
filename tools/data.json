@@ -1,7 +1,7 @@
 {
   "meta": {
     "last_updated": "November 2026",
-    "disclaimer": "Typical ranges are based on community reports and our own experience. Treat them as a guide, not a rule.",
+    "disclaimer": "These ranges are rough guides, not market data. Barranquilla figures come from community reports and our own experience. Figures for other cities are estimated from them.",
     "missing_range_message": "We do not have a reliable range for this yet."
   },
   "tool_a": {
@@ -18,11 +18,11 @@
         "name": "Taxi",
         "unit_description": "Single city ride",
         "ranges": {
-          "barranquilla": { "min": 10000, "max": 15000, "status": "VERIFIED" },
-          "medellin": { "min": 12500, "max": 19000, "status": "VERIFIED" },
-          "bogota": { "min": 15000, "max": 22500, "status": "VERIFIED" },
-          "cartagena": { "min": 12000, "max": 18000, "status": "VERIFIED" },
-          "other": { "min": 10000, "max": 15000, "status": "VERIFIED" }
+          "barranquilla": { "min": 10000, "max": 15000, "status": "LOCAL" },
+          "medellin": { "min": 12500, "max": 19000, "status": "ESTIMATE" },
+          "bogota": { "min": 15000, "max": 22500, "status": "ESTIMATE" },
+          "cartagena": { "min": 12000, "max": 18000, "status": "ESTIMATE" },
+          "other": { "min": 10000, "max": 15000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿Cuánto es lo menos por la carrera?",
@@ -35,11 +35,11 @@
         "name": "Rent",
         "unit_description": "Monthly furnished studio or flat",
         "ranges": {
-          "barranquilla": { "min": 1500000, "max": 3000000, "status": "VERIFIED" },
-          "medellin": { "min": 1875000, "max": 3750000, "status": "VERIFIED" },
-          "bogota": { "min": 2250000, "max": 4500000, "status": "VERIFIED" },
-          "cartagena": { "min": 1800000, "max": 3500000, "status": "VERIFIED" },
-          "other": { "min": 1500000, "max": 3000000, "status": "VERIFIED" }
+          "barranquilla": { "min": 1500000, "max": 3000000, "status": "LOCAL" },
+          "medellin": { "min": 1875000, "max": 3750000, "status": "ESTIMATE" },
+          "bogota": { "min": 2250000, "max": 4500000, "status": "ESTIMATE" },
+          "cartagena": { "min": 1800000, "max": 3500000, "status": "ESTIMATE" },
+          "other": { "min": 1500000, "max": 3000000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿En cuánto me lo dejaría si acordamos varios meses directos?",
@@ -52,11 +52,11 @@
         "name": "Market produce",
         "unit_description": "Per item or kilo of produce",
         "ranges": {
-          "barranquilla": { "min": 4000, "max": 6000, "status": "VERIFIED" },
-          "medellin": { "min": 5000, "max": 7500, "status": "VERIFIED" },
-          "bogota": { "min": 6000, "max": 9000, "status": "VERIFIED" },
-          "cartagena": { "min": 5000, "max": 7500, "status": "VERIFIED" },
-          "other": { "min": 4000, "max": 6000, "status": "VERIFIED" }
+          "barranquilla": { "min": 4000, "max": 6000, "status": "LOCAL" },
+          "medellin": { "min": 5000, "max": 7500, "status": "ESTIMATE" },
+          "bogota": { "min": 6000, "max": 9000, "status": "ESTIMATE" },
+          "cartagena": { "min": 5000, "max": 7500, "status": "ESTIMATE" },
+          "other": { "min": 4000, "max": 6000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿Tiene una rebajita si me llevo todo esto?",
@@ -69,11 +69,11 @@
         "name": "Street food",
         "unit_description": "Single arepa, empanadas, or snack",
         "ranges": {
-          "barranquilla": { "min": 3000, "max": 5000, "status": "VERIFIED" },
-          "medellin": { "min": 4000, "max": 6500, "status": "VERIFIED" },
-          "bogota": { "min": 4500, "max": 7500, "status": "VERIFIED" },
-          "cartagena": { "min": 4000, "max": 6500, "status": "VERIFIED" },
-          "other": { "min": 3000, "max": 5000, "status": "VERIFIED" }
+          "barranquilla": { "min": 3000, "max": 5000, "status": "LOCAL" },
+          "medellin": { "min": 4000, "max": 6500, "status": "ESTIMATE" },
+          "bogota": { "min": 4500, "max": 7500, "status": "ESTIMATE" },
+          "cartagena": { "min": 4000, "max": 6500, "status": "ESTIMATE" },
+          "other": { "min": 3000, "max": 5000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿Qué incluye la porción por ese valor?",
@@ -86,11 +86,11 @@
         "name": "Haircut",
         "unit_description": "Standard barber or salon cut",
         "ranges": {
-          "barranquilla": { "min": 15000, "max": 20000, "status": "VERIFIED" },
-          "medellin": { "min": 19000, "max": 25000, "status": "VERIFIED" },
-          "bogota": { "min": 22500, "max": 30000, "status": "VERIFIED" },
-          "cartagena": { "min": 18000, "max": 25000, "status": "VERIFIED" },
-          "other": { "min": 15000, "max": 20000, "status": "VERIFIED" }
+          "barranquilla": { "min": 15000, "max": 20000, "status": "LOCAL" },
+          "medellin": { "min": 19000, "max": 25000, "status": "ESTIMATE" },
+          "bogota": { "min": 22500, "max": 30000, "status": "ESTIMATE" },
+          "cartagena": { "min": 18000, "max": 25000, "status": "ESTIMATE" },
+          "other": { "min": 15000, "max": 20000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿El corte incluye lavado?",
@@ -103,11 +103,11 @@
         "name": "Handyman",
         "unit_description": "Single minor repair or service call",
         "ranges": {
-          "barranquilla": { "min": 50000, "max": 150000, "status": "VERIFIED" },
-          "medellin": { "min": 60000, "max": 190000, "status": "VERIFIED" },
-          "bogota": { "min": 75000, "max": 225000, "status": "VERIFIED" },
-          "cartagena": { "min": 60000, "max": 180000, "status": "VERIFIED" },
-          "other": { "min": 50000, "max": 150000, "status": "VERIFIED" }
+          "barranquilla": { "min": 50000, "max": 150000, "status": "LOCAL" },
+          "medellin": { "min": 60000, "max": 190000, "status": "ESTIMATE" },
+          "bogota": { "min": 75000, "max": 225000, "status": "ESTIMATE" },
+          "cartagena": { "min": 60000, "max": 180000, "status": "ESTIMATE" },
+          "other": { "min": 50000, "max": 150000, "status": "ESTIMATE" }
         },
         "counter_phrase": {
           "spanish": "¿Ese valor incluye los materiales o solo la mano de obra?",

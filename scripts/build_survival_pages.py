@@ -29,14 +29,14 @@ def escape_js_string(s: str) -> str:
 
 def build_comparison_table(rows):
     lines = [
-        '<div class="comparison-table-wrapper">',
+        '<div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Textbook and street Spanish compared">',
         '  <table class="comparison-table">',
         '    <thead>',
         '      <tr>',
-        '        <th style="width: 25%;">Situation / Intent</th>',
-        '        <th style="width: 25%;">Textbook Spanish ❌</th>',
-        '        <th style="width: 25%;">Calle Spanish ✅</th>',
-        '        <th style="width: 25%;">Cultural Nuance</th>',
+        '        <th scope="col" style="width: 25%;">Situation / Intent</th>',
+        '        <th scope="col" style="width: 25%;">Textbook Spanish</th>',
+        '        <th scope="col" style="width: 25%;">Calle Spanish</th>',
+        '        <th scope="col" style="width: 25%;">Cultural Nuance</th>',
         '      </tr>',
         '    </thead>',
         '    <tbody>',
@@ -47,9 +47,9 @@ def build_comparison_table(rows):
         calle = html.escape(r["calle"])
         nuance = html.escape(r["nuance"])
         lines.append('      <tr>')
-        lines.append(f'        <td><strong>{intent}</strong></td>')
-        lines.append(f'        <td class="table-textbook">{textbook}</td>')
-        lines.append(f'        <td class="table-calle">{calle}</td>')
+        lines.append(f'        <th scope="row">{intent}</th>')
+        lines.append(f'        <td class="table-textbook" lang="es">{textbook}</td>')
+        lines.append(f'        <td class="table-calle" lang="es">{calle}</td>')
         lines.append(f'        <td class="table-nuance">{nuance}</td>')
         lines.append('      </tr>')
     lines.append('    </tbody>')
@@ -69,12 +69,12 @@ def build_audio_tasters(tasters):
         encoded_audio_url = "/" + urllib.parse.quote(audio_file_rel)
         lines.append('  <div class="audio-card">')
         lines.append('    <div class="audio-card-header">')
-        lines.append(f'      <div class="audio-phrase">{phrase}</div>')
+        lines.append(f'      <div class="audio-phrase" lang="es">{phrase}</div>')
         lines.append(f'      <div class="audio-translation">{translation}</div>')
         lines.append(f'      <div class="audio-breakdown">{breakdown}</div>')
         lines.append('    </div>')
         lines.append('    <div class="audio-player-wrapper">')
-        lines.append(f'      <audio controls preload="none">')
+        lines.append(f'      <audio controls preload="none" aria-label="Pronunciation of {phrase}">')
         lines.append(f'        <source src="{encoded_audio_url}" type="audio/mp4">')
         lines.append('        Your browser does not support audio playback.')
         lines.append('      </audio>')
@@ -89,39 +89,38 @@ def build_mini_quiz(quiz):
         '<div class="quiz-widget-card">',
         '  <div class="quiz-header">',
         '    <span class="quiz-badge">Interactive Challenge</span>',
-        '    <h3>Street Fluency Quick Test</h3>',
-        '    <p>Select the response that demonstrates native cultural fluency:</p>',
+        '    <h3>Quick Test</h3>',
+        '    <p>Pick the answer that fits best:</p>',
         '  </div>',
     ]
     for idx, q in enumerate(quiz):
         q_text = html.escape(q["question"])
         lines.append(f'  <div class="quiz-question-block" data-qindex="{idx}">')
         lines.append(f'    <div class="quiz-question-title"><strong>Question {idx + 1}:</strong> {q_text}</div>')
-        lines.append('    <div class="quiz-options">')
+        lines.append(f'    <div class="quiz-options" role="group" aria-label="Answers to question {idx + 1}">')
         for opt in q["options"]:
             opt_text = html.escape(opt["text"])
             is_correct_bool = "true" if opt["correct"] else "false"
-            feedback_escaped = escape_js_string(opt["feedback"])
+            feedback_escaped = html.escape(escape_js_string(opt["feedback"]))
             lines.append(
                 f'      <button type="button" class="quiz-option-btn" '
-                f'onclick="selectQuizOption(this, {is_correct_bool}, {idx}); '
-                f'this.closest(\'.quiz-question-block\').querySelector(\'.quiz-feedback\').innerHTML = \'{feedback_escaped}\';">'
+                f'onclick="selectQuizOption(this, {is_correct_bool}, \'{feedback_escaped}\')">'
                 f'{opt_text}</button>'
             )
         lines.append('    </div>')
-        lines.append('    <div class="quiz-feedback"></div>')
+        lines.append('    <div class="quiz-feedback" role="status"></div>')
         lines.append('  </div>')
 
     # Result summary box
-    lines.append('  <div id="quizResultSummary" class="quiz-result-summary">')
+    lines.append('  <div id="quizResultSummary" class="quiz-result-summary" role="status">')
     lines.append('    <div id="quizScoreText" class="quiz-score-badge"></div>')
     lines.append('    <p style="margin-bottom: 1.25rem; font-size: 0.95rem; color: var(--text-secondary);">'
-                 'Ready to stop translating in your head and speak with effortless Colombian confidence?</p>')
+                 'Want more practice?</p>')
     lines.append('    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">')
     lines.append('      <a href="https://buy.stripe.com/9B628r7dUh1G8LndbAcV203" class="vault-promo-cta" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">'
-                 '🎧 Get 30 Audio Vault Clips ($19)</a>')
+                 'Buy the Audio Vault ($19)</a>')
     lines.append('      <a href="https://cal.com/callenomad/20min" class="header-cta-btn" style="padding: 0.65rem 1.25rem; font-size: 0.875rem;">'
-                 '⚡ Book Free 20-Min Audit</a>')
+                 'Book Free 20-Min Audit</a>')
     lines.append('    </div>')
     lines.append('  </div>')
     lines.append('</div>')
@@ -135,14 +134,14 @@ def build_whatsapp_scripts(scripts):
         raw_script = s["script"]
         escaped_script = html.escape(raw_script)
         english = html.escape(s["english"])
-        js_safe_script = escape_js_string(raw_script)
+        js_safe_script = html.escape(escape_js_string(raw_script))
         lines.append('  <div class="whatsapp-card">')
-        lines.append(f'    <div class="whatsapp-card-title">{title}</div>')
-        lines.append(f'    <div class="whatsapp-speech-bubble">{escaped_script}</div>')
+        lines.append(f'    <h3 class="whatsapp-card-title">{title}</h3>')
+        lines.append(f'    <div class="whatsapp-speech-bubble" lang="es">{escaped_script}</div>')
         lines.append(f'    <div class="whatsapp-english">Translation: &ldquo;{english}&rdquo;</div>')
         lines.append(
             f'    <button type="button" class="copy-btn" onclick="copyScript(this, \'{js_safe_script}\')">'
-            f'<span>📋</span> Copy Script</button>'
+            f'<span aria-hidden="true">📋</span> Copy Script<span class="visually-hidden">: {title}</span></button>'
         )
         lines.append('  </div>')
     lines.append('</div>')
@@ -151,18 +150,16 @@ def build_whatsapp_scripts(scripts):
 
 def build_faqs(faqs):
     lines = ['<div class="faq-list">']
-    for f in faqs:
+    for i, f in enumerate(faqs, start=1):
         q = html.escape(f["question"])
         a = html.escape(f["answer"])
         lines.append('  <div class="faq-item">')
         lines.append(
-            f'    <button type="button" class="faq-question" onclick="var ans = this.nextElementSibling; '
-            f'var isHidden = ans.style.display === \'none\'; '
-            f'ans.style.display = isHidden ? \'block\' : \'none\'; '
-            f'this.querySelector(\'.faq-toggle-icon\').textContent = isHidden ? \'−\' : \'+\';">'
-            f'<span>{q}</span><span class="faq-toggle-icon">+</span></button>'
+            f'    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-{i}" '
+            f'onclick="toggleFaq(this)">'
+            f'<span>{q}</span><span class="faq-toggle-icon" aria-hidden="true">+</span></button>'
         )
-        lines.append(f'    <div class="faq-answer" style="display: none;">{a}</div>')
+        lines.append(f'    <div class="faq-answer" id="faq-answer-{i}" hidden>{a}</div>')
         lines.append('  </div>')
     lines.append('</div>')
     return "\n".join(lines)
@@ -244,7 +241,7 @@ def build_hub_grid(playbooks):
         lines.append(f'  <p class="playbook-card-desc">{desc}</p>')
         lines.append(f'  <div class="playbook-card-footer">')
         lines.append(f'    <span>{read_time}</span>')
-        lines.append(f'    <a href="/survival/{slug}/" class="playbook-read-link">Read Guide →</a>')
+        lines.append(f'    <a href="/survival/{slug}/" class="playbook-read-link">Read Guide<span class="visually-hidden">: {title}</span> <span aria-hidden="true">→</span></a>')
         lines.append(f'  </div>')
         lines.append(f'</div>')
     return "\n".join(lines)
@@ -257,6 +254,10 @@ def build_sitemap(playbooks):
         ("https://callenomad.com/survival/", "0.9", "weekly"),
         ("https://callenomad.com/quiz/", "0.8", "monthly"),
         ("https://callenomad.com/tools/", "0.8", "weekly"),
+        ("https://callenomad.com/privacy/", "0.2", "yearly"),
+        ("https://callenomad.com/cookies/", "0.2", "yearly"),
+        ("https://callenomad.com/terms/", "0.2", "yearly"),
+        ("https://callenomad.com/refunds/", "0.3", "yearly"),
     ]
     for p in playbooks:
         urls.append((f"https://callenomad.com/survival/{p['slug']}/", "0.8", "monthly"))
@@ -283,6 +284,8 @@ def build_robots():
     content = """User-agent: *
 Allow: /
 Disallow: /archive/
+Disallow: /marketing/
+Disallow: /docs/
 Disallow: /go/
 
 Sitemap: https://callenomad.com/sitemap.xml
